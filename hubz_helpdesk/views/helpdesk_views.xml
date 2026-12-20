@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="helpdesk_team_view_form_hubz" model="ir.ui.view">
+        <field name="name">helpdesk.team.form.hubz</field>
+        <field name="model">helpdesk.team</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_team_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='alias_channels']" position="after">
+                <setting id="hubz_tickets" string="Tickets from Zalo"
+                         help="Create a ticket when a customer writes to the company's Zalo numbers on Hubz">
+                    <field name="hubz_create_tickets"/>
+                    <div class="mt8" invisible="not hubz_create_tickets">
+                        <field name="hubz_account_ids" widget="many2many_tags" placeholder="Every Zalo number"
+                               options="{'no_create': True}"/>
+                        <button name="action_hubz_load_accounts" type="object" string="Load Zalo numbers from Hubz"
+                                class="btn-link" icon="oi-arrow-right"/>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

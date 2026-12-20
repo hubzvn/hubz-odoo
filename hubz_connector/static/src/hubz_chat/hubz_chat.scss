@@ -1,0 +1,21 @@
+.o_hubz_panel {
+    border-bottom: 1px solid $border-color;
+
+    .o_hubz_frame {
+        display: block;
+        width: 100%;
+        // Cao theo màn hình (trừ thanh menu Odoo và thanh chatter), không thấp hơn 420px.
+        height: calc(100vh - 160px);
+        min-height: 420px;
+        border: 1px solid $border-color;
+        border-radius: 8px;
+        background: $white;
+    }
+}
+
+.o-mail-Chatter-hubz .o_hubz_btn_icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 4px;
+    vertical-align: -3px;
+}

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Avatar of a Hubz Contact: Zalo picture, else initials. -->
+    <t t-name="hubz_connector.HubzAvatar">
+        <img t-if="hubzImage(card)" t-att-src="hubzImage(card)" class="o_hubz_avatar" alt="Zalo"/>
+        <span t-else="" class="o_hubz_avatar o_hubz_avatar_initials" t-esc="hubzInitials(card.name)"/>
+    </t>
+
+    <t t-name="hubz_connector.HubzRowMenu">
+        <div class="o_hubz_menu py-1">
+            <button class="dropdown-item" t-on-click="() => this.run('open')"><i class="fa fa-fw fa-comments-o me-2"/>Messages and details</button>
+            <button t-if="props.card.partner" class="dropdown-item" t-on-click="() => this.run('open_partner')"><i class="fa fa-fw fa-user me-2"/>Open Odoo contact</button>
+            <button t-if="props.card.partner and !props.card.isMain" class="dropdown-item" t-on-click="() => this.run('main')"><i class="fa fa-fw fa-star-o me-2"/>Make main</button>
+            <button class="dropdown-item" t-on-click="() => this.run('change')">
+                <i class="fa fa-fw fa-exchange me-2"/><t t-if="props.card.partner">Change Odoo contact</t><t t-else="">Link to an Odoo contact</t>
+            </button>
+            <button class="dropdown-item" t-on-click="() => this.run('history')"><i class="fa fa-fw fa-history me-2"/>Sync history</button>
+            <t t-if="props.card.partner">
+                <div class="dropdown-divider"/>
+                <button class="dropdown-item text-danger" t-on-click="() => this.run('unlink')"><i class="fa fa-fw fa-chain-broken me-2"/>Unlink</button>
+            </t>
+        </div>
+    </t>
+
+    <!-- ============================================================ Add a link -->
+    <t t-name="hubz_connector.HubzAddLinkDialog">
+        <Dialog title="title" size="'lg'" contentClass="'o_hubz_dialog'">
+            <p class="text-muted mb-2">Search the Hubz Contacts synced into Odoo. No need to type a UID.</p>
+            <div class="o_hubz_search mb-3">
+                <i class="fa fa-search"/>
+                <input type="text" class="form-control" placeholder="Name, phone number or UID…" t-att-value="state.term"
+                       t-on-input="onInput" t-ref="search"/>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="hubz_make_main" t-model="state.makeMain"/>
+                <label class="form-check-label" for="hubz_make_main">Make it the main Hubz Contact of <t t-esc="props.partner.name"/></label>
+            </div>
+            <div class="fw-bold mb-2">Search results <span t-if="!state.loading" class="text-muted fw-normal">(<t t-esc="state.results.length"/>)</span></div>
+            <p t-if="state.loading" class="text-muted">Searching…</p>
+            <div t-elif="!state.results.length" class="o_hubz_empty">No Hubz Contact matches. They appear after the contact sync.</div>
+            <div class="o_hubz_results">
+                <t t-foreach="state.results" t-as="card" t-key="card.id">
+                    <div class="o_hubz_card">
+                        <div class="d-flex align-items-start gap-2">
+                            <t t-call="hubz_connector.HubzAvatar"/>
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="d-flex align-items-center gap-2">
+                                    <strong class="text-truncate" t-esc="card.name"/>
+                                    <span t-if="card.state === 'free'" class="o_hubz_pill o_hubz_pill_ok ms-auto">Can be linked</span>
+                                    <span t-elif="card.state === 'here'" class="o_hubz_pill o_hubz_pill_main ms-auto">Already linked here</span>
+                                    <span t-else="" class="o_hubz_pill o_hubz_pill_warn ms-auto">Linked to <t t-esc="card.partner.name"/></span>
+                                </div>
+                                <div class="o_hubz_meta"><t t-esc="card.code"/><t t-if="card.uid"> · UID <t t-esc="card.uid"/></t></div>
+                                <div t-if="card.phone" class="fw-bold" t-esc="card.phone"/>
+                                <div class="o_hubz_meta">
+                                    <t t-esc="card.channel or 'Zalo'"/><t t-if="card.channelPhone"> · <t t-esc="card.channelPhone"/></t>
+                                    <t t-foreach="card.departments" t-as="d" t-key="d"> <span class="o_hubz_dept" t-esc="d"/></t>
+                                </div>
+                            </div>
+                        </div>
+                        <div t-if="card.state !== 'here'" class="d-flex align-items-center justify-content-between mt-2 pt-2 border-top">
+                            <span class="o_hubz_meta">Link to contact <span class="o_hubz_ref" t-esc="props.partner.ref"/></span>
+                            <button class="btn btn-sm" t-att-class="card.state === 'free' ? 'btn-dark' : 'btn-outline-secondary'"
+                                    t-att-disabled="state.busy" t-on-click="() => this.link(card)">
+                                <t t-if="card.state === 'free'">Link Hubz Contact</t>
+                                <t t-else="">Move it to this customer</t>
+                            </button>
+                        </div>
+                    </div>
+                </t>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-secondary" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <!-- ============================================================ Unlink -->
+    <t t-name="hubz_connector.HubzUnlinkDialog">
+        <Dialog title="title" size="'md'" contentClass="'o_hubz_dialog'">
+            <p class="mb-2">You are unlinking:</p>
+            <div class="o_hubz_box mb-3">
+                <div class="fw-bold fs-5" t-esc="props.card.partner?.name"/>
+                <div class="o_hubz_meta">Odoo contact<t t-if="state.partner">: <t t-esc="state.partner.ref"/></t></div>
+                <hr class="my-2"/>
+                <div class="fw-bold"><t t-esc="props.card.code"/><t t-if="props.card.uid"> · UID <t t-esc="props.card.uid"/></t></div>
+                <div class="o_hubz_meta"><t t-esc="props.card.channel"/><t t-if="props.card.phone"> · <t t-esc="props.card.phone"/></t></div>
+            </div>
+            <ul class="list-unstyled o_hubz_checklist">
+                <li><i class="fa fa-check-circle text-success"/>The Hubz data is kept.</li>
+                <li><i class="fa fa-check-circle text-success"/>The Odoo customer is not deleted.</li>
+                <li><i class="fa fa-info-circle text-info"/>The message history stays on Hubz.</li>
+            </ul>
+            <div t-if="props.card.isMain" class="o_hubz_box mt-3">
+                <div class="fw-bold mb-1">This is the main Hubz Contact. Choose the new main one:</div>
+                <t t-foreach="state.others" t-as="o" t-key="o.id">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="hubz_new_main" t-att-id="'hubz_nm_' + o.id"
+                               t-att-checked="state.newMain === o.id" t-on-change="() => state.newMain = o.id"/>
+                        <label class="form-check-label" t-att-for="'hubz_nm_' + o.id">
+                            <t t-esc="o.code"/> · <t t-esc="o.channel"/><t t-if="o.phone"> · <t t-esc="o.phone"/></t>
+                        </label>
+                    </div>
+                </t>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="hubz_new_main" id="hubz_nm_none"
+                           t-att-checked="!state.newMain" t-on-change="() => state.newMain = false"/>
+                    <label class="form-check-label" for="hubz_nm_none">No main Hubz Contact for now</label>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-outline-secondary flex-grow-1" t-on-click="props.close">Cancel</button>
+                <button class="btn btn-danger flex-grow-1" t-att-disabled="state.busy" t-on-click="confirm">Unlink</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <!-- ============================================================ Change Odoo contact -->
+    <t t-name="hubz_connector.HubzChangePartnerDialog">
+        <Dialog title="title" size="'md'" contentClass="'o_hubz_dialog'">
+            <div class="o_hubz_box mb-3 d-flex align-items-center gap-2">
+                <t t-set="card" t-value="props.card"/>
+                <t t-call="hubz_connector.HubzAvatar"/>
+                <div class="min-w-0">
+                    <div class="fw-bold"><t t-esc="card.code"/> · <t t-esc="card.name"/></div>
+                    <div class="o_hubz_meta"><t t-esc="card.channel"/><t t-if="card.uid"> · UID <t t-esc="card.uid"/></t></div>
+                    <div class="o_hubz_meta">Now linked to: <strong t-esc="card.partner?.name or '—'"/></div>
+                </div>
+            </div>
+            <label class="fw-bold mb-1">Link it to</label>
+            <div class="o_hubz_search mb-2">
+                <i class="fa fa-search"/>
+                <input type="text" class="form-control" placeholder="Search an Odoo contact…" t-att-value="state.term" t-on-input="onInput"/>
+            </div>
+            <div class="list-group mb-3">
+                <t t-foreach="state.results" t-as="p" t-key="p.id">
+                    <button type="button" class="list-group-item list-group-item-action"
+                            t-att-class="state.chosen?.id === p.id ? 'active' : ''" t-on-click="() => state.chosen = p" t-esc="p.name"/>
+                </t>
+                <div t-if="!state.results.length" class="text-muted small p-2">No Odoo contact found.</div>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="hubz_cp_main" t-model="state.makeMain"/>
+                <label class="form-check-label" for="hubz_cp_main">Make it the main Hubz Contact of that contact</label>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-outline-secondary" t-on-click="props.close">Cancel</button>
+                <button class="btn btn-primary" t-att-disabled="!state.chosen or state.busy" t-on-click="confirm">Move the link</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <!-- ============================================================ Sync history -->
+    <t t-name="hubz_connector.HubzHistoryDialog">
+        <Dialog title="title" size="'md'" contentClass="'o_hubz_dialog'">
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <t t-set="card" t-value="props.card"/>
+                <t t-call="hubz_connector.HubzAvatar"/>
+                <div>
+                    <div class="fw-bold"><t t-esc="card.code"/> · <t t-esc="card.name"/></div>
+                    <div class="o_hubz_meta"><t t-esc="card.channel"/><t t-if="card.partner"> · <t t-esc="card.partner.name"/></t></div>
+                </div>
+            </div>
+            <p t-if="state.loading" class="text-muted">Loading…</p>
+            <div t-elif="!state.events.length" class="o_hubz_empty">Nothing recorded yet.</div>
+            <ul class="o_hubz_timeline list-unstyled">
+                <t t-foreach="state.events" t-as="e" t-key="e.id">
+                    <li t-att-class="'o_hubz_ev_' + e.kind">
+                        <span class="o_hubz_ev_icon"><i t-att-class="'fa ' + (icons[e.kind] or 'fa-circle')"/></span>
+                        <div class="min-w-0">
+                            <div class="fw-bold" t-esc="e.summary"/>
+                            <div t-if="e.details" class="o_hubz_ev_details" t-esc="e.details"/>
+                            <div class="o_hubz_meta"><t t-esc="hubzDateTime(e.at)"/><t t-if="e.by"> · <t t-esc="e.by"/></t> · <t t-esc="e.kindLabel"/></div>
+                        </div>
+                    </li>
+                </t>
+            </ul>
+            <t t-set-slot="footer">
+                <button class="btn btn-secondary" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

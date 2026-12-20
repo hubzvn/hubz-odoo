@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="hubz_connector.HubzQuickMessage">
+        <div class="o_hubz_quick">
+            <p t-if="state.loading and !state.data" class="text-muted my-3">Loading…</p>
+            <div t-elif="state.error" class="alert alert-warning" t-esc="state.error"/>
+            <div t-elif="!state.data.configured" class="o_hubz_empty">Hubz is not connected yet (Settings › Hubz).</div>
+            <div t-elif="!state.data.linked" class="o_hubz_empty">
+                This customer is not linked to any Hubz Contact yet.
+                <div class="mt-2"><button class="btn btn-dark btn-sm" t-on-click="openLinks">Open the Hubz links tab</button></div>
+            </div>
+            <div t-elif="state.data.noAccess" class="o_hubz_empty">You cannot see this customer's Zalo channels on Hubz.</div>
+            <div t-elif="!state.data.channels.length" class="o_hubz_empty">No Zalo conversation with this customer yet.</div>
+            <t t-else="">
+                <!-- Channels: each is a company Zalo number (department); the message goes out through the one chosen. -->
+                <div class="o_hubz_meta mb-1">Send from</div>
+                <div class="o_hubz_channels mb-2">
+                    <t t-foreach="state.data.channels" t-as="c" t-key="c.id">
+                        <button type="button" class="o_hubz_channel_chip"
+                                t-att-class="{ 'o_hubz_chip_active': current and c.id === current.id, 'o_hubz_chip_off': !c.usable }"
+                                t-att-title="chipTitle(c)"
+                                t-on-click="() => this.choose(c)">
+                            <span class="fw-bold" t-esc="c.accountName"/>
+                            <span t-if="c.accountPhone" class="o_hubz_meta" t-esc="c.accountPhone"/>
+                            <span class="o_hubz_meta">· <t t-esc="c.customerName"/> (<t t-esc="c.code"/>)</span>
+                            <t t-foreach="c.departments" t-as="d" t-key="d"><span class="o_hubz_dept" t-esc="d"/></t>
+                            <i t-if="!c.usable" class="fa fa-lock ms-1" title="Cannot send"/>
+                        </button>
+                    </t>
+                </div>
+                <div t-if="!current" class="o_hubz_empty">
+                    The customer talks to several of your Zalo channels: choose the one to send from.
+                </div>
+                <t t-else="">
+                    <div class="o_hubz_bubbles" t-ref="list">
+                        <div t-if="!state.data.messages.length" class="o_hubz_meta text-center py-3">No message yet in this channel.</div>
+                        <t t-foreach="state.data.messages" t-as="m" t-key="m.id">
+                            <div class="o_hubz_bubble_row" t-att-class="{ 'o_hubz_out': m.out }">
+                                <div class="o_hubz_bubble" t-att-class="{ 'o_hubz_bubble_failed': m.failed }">
+                                    <div t-if="m.out and m.by" class="o_hubz_bubble_by" t-esc="m.by"/>
+                                    <div class="o_hubz_bubble_text" t-att-class="{ 'text-decoration-line-through': m.recalled }" t-esc="m.text"/>
+                                    <div class="o_hubz_bubble_at">
+                                        <t t-esc="hubzIsoTime(m.at)"/>
+                                        <t t-if="m.failed"> · <span class="text-danger">Not sent</span></t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                    <div class="o_hubz_composer">
+                        <textarea class="form-control" rows="3" t-ref="input" t-model="state.text" t-on-keydown="onKeydown"
+                                  t-att-disabled="!current.usable"
+                                  t-att-placeholder="placeholder"/>
+                        <div class="d-flex align-items-center justify-content-between mt-2">
+                            <a href="#" t-on-click.prevent="openFull"><i class="fa fa-comments-o me-1"/>Open the whole conversation</a>
+                            <button class="btn btn-primary" t-att-disabled="!current.usable or !state.text.trim() or state.sending" t-on-click="send">
+                                <i class="fa fa-paper-plane me-1"/>Send through <t t-esc="current.accountName"/>
+                            </button>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </div>
+    </t>
+</templates>

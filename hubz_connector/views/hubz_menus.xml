@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- App Hubz on the Odoo home screen: the whole Hubz web app for the current user's Hubz staff account. -->
+    <record id="action_hubz_app" model="ir.actions.client">
+        <field name="name">Hubz</field>
+        <field name="tag">hubz_connector.app</field>
+    </record>
+
+    <menuitem id="menu_hubz_root" name="Hubz" action="action_hubz_app" sequence="25"
+              web_icon="hubz_connector,static/description/icon.png" groups="group_hubz_user"/>
+</odoo>

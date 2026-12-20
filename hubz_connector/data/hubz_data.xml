@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Safety net next to the webhook: pulls events Hubz could not push (Odoo behind NAT, webhook down). -->
+        <record id="ir_cron_hubz_poll" model="ir.cron">
+            <field name="name">Hubz: pull Zalo events</field>
+            <field name="model_id" ref="model_hubz_event"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_poll()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">minutes</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Two-way contact sync with Hubz (only works while Settings › Hubz › Sync contacts is on). -->
+        <record id="ir_cron_hubz_contacts" model="ir.cron">
+            <field name="name">Hubz: sync contacts</field>
+            <field name="model_id" ref="model_hubz_contact_sync"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_sync()</field>
+            <field name="interval_number">5</field>
+            <field name="interval_type">minutes</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>

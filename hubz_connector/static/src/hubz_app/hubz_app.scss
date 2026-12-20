@@ -1,0 +1,12 @@
+// Menu Hubz: the Hubz app fills the whole Odoo action area (under the Odoo top bar).
+.o_hubz_app {
+    min-height: 0;
+
+    .o_hubz_app_frame {
+        display: block;
+        width: 100%;
+        min-height: 0;
+        border: 0;
+        background: $white;
+    }
+}

@@ -1,0 +1,2891 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hubz_connector
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0-20260908\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-20 07:50+0000\n"
+"PO-Revision-Date: 2026-11-20 07:50+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "%(a)s and %(b)s confirmed as two different records"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.js:0
+#, python-format
+msgid "%(code)s is linked to %(name)s."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid ""
+"%(code)s is linked to %(other)s. Unlink it there first: a Hubz Contact "
+"belongs to one Odoo contact at a time."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.js:0
+#, python-format
+msgid "%(code)s now belongs to %(name)s."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact_sync.py:0
+#, python-format
+msgid ""
+"%(total)s Hubz Contacts, %(linked)s linked to Odoo contacts · last sync "
+"%(at)s (from Hubz: %(created)s new, %(updated)s updated; to Hubz: %(pushed)s"
+" contacts updated)"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "%s is a user of this database, not a customer."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.js:0
+#, python-format
+msgid "%s is linked to this customer."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_mixin.py:0
+#, python-format
+msgid ""
+"%s is not linked to a Zalo customer on Hubz. Open the Hubz panel and link by"
+" phone number first."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.js:0
+#, python-format
+msgid "%s is now the main Hubz Contact."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.js:0
+#, python-format
+msgid "%s is unlinked. Nothing was deleted."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_mixin.py:0
+#, python-format
+msgid ""
+"%s talks to several of your Zalo channels: choose the channel to send from."
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_unlink_wizard_view_form
+msgid "<i class=\"fa fa-check-circle text-success me-2\"/>The Hubz data is kept."
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_unlink_wizard_view_form
+msgid ""
+"<i class=\"fa fa-check-circle text-success me-2\"/>The Odoo contact is not "
+"deleted."
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.res_partner_kanban_view_hubz
+msgid "<i class=\"fa fa-comments-o me-1\" title=\"Zalo channels\"/>"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+msgid ""
+"<i class=\"fa fa-exclamation-triangle me-1\" title=\"Possible duplicates\"/>\n"
+"                            <strong>Possible duplicates</strong>: same UID on the same channel, same Zalo account, or same phone.\n"
+"                            A name alone is never a duplicate. Nothing is merged automatically."
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_unlink_wizard_view_form
+msgid ""
+"<i class=\"fa fa-info-circle text-info me-2\"/>The message history stays on "
+"Hubz."
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.res_partner_kanban_view_hubz
+msgid "<span class=\"badge rounded-pill text-bg-primary me-1\">Zalo</span>"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.view_partner_form_hubz
+msgid "<span class=\"o_stat_text\">Zalo message</span>"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+msgid ""
+"<span invisible=\"not is_main\" class=\"badge text-bg-success\">Main Hubz "
+"Contact</span>"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.res_config_settings_view_form
+msgid ""
+"A new Hubz Contact is linked to the Odoo contact with the same phone number,"
+" when exactly one has it. Nothing is created or merged."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_list_cells.xml:0
+#, python-format
+msgid "Actions"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_connection__active
+#, python-format
+msgid "Active"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_main_last_active_at
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__last_active_at
+msgid "Active on Zalo"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.js:0
+#, python-format
+msgid "Add a Hubz Contact to the customer"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Add a link"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Add a phone number first."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "Add a phone number to this contact first."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "All"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "All Zalo channels of this customer"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Already linked here"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_config_settings__hubz_log_content
+msgid "Also log the message text"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_app/hubz_app.xml:0
+#, python-format
+msgid "An administrator connects Odoo to Hubz in Settings › Hubz."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Archived"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel_line__last_message_at
+msgid "At"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.res_config_settings_view_form
+msgid "Automation"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__avatar_key
+msgid "Avatar Key"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_birthday_month
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_birthday_month
+msgid "Birth month (Zalo)"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__birthday
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_birthday
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_birthday
+msgid "Birthday (Zalo)"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__birthday_text
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_birthday_text
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_birthday_text
+msgid "Birthday on Zalo"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.view_res_partner_filter_hubz
+msgid "Birthday this month (Zalo)"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_connection__status__banned
+msgid "Blocked by Zalo"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact_history__user_id
+msgid "By"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Can be linked"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_send_channel_view_form
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_unlink_wizard_view_form
+#, python-format
+msgid "Cancel"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_config_settings.py:0
+#, python-format
+msgid "Cannot connect: %s"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_quick_message.xml:0
+#, python-format
+msgid "Cannot send"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.js:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Change Odoo contact"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_local_at
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_local_at
+msgid "Changed in Odoo"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_main_updated_at
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__hubz_updated_at
+msgid "Changed on Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid ""
+"Check before creating a new link: one Zalo identity should belong to one "
+"customer."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Choose the Odoo contact to link."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Close"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__code
+msgid "Code"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model,name:hubz_connector.model_hubz_connection
+msgid "Company Zalo number on Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__connection_id
+msgid "Company Zalo number this customer talks to."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_res_partner__hubz_channels_label
+#: model:ir.model.fields,help:hubz_connector.field_res_users__hubz_channels_label
+msgid ""
+"Company Zalo numbers this customer talks to (with their departments) that "
+"you may see on Hubz."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Company number:"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model,name:hubz_connector.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Confirm: same person, link it to this customer"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__not_duplicate_ids
+msgid "Confirmed as different"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Confirmed as the same person as %s"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_app/hubz_app.xml:0
+#, python-format
+msgid "Connect Odoo to Hubz in Settings › Hubz."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_connection__status__connected
+msgid "Connected"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_config_settings.py:0
+#, python-format
+msgid "Connected to %(company)s as %(user)s · %(mode)s"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.res_config_settings_view_form
+msgid "Connection"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model,name:hubz_connector.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact_sync.py:0
+#, python-format
+msgid "Contact sync failed at %(at)s: %(error)s"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_config_settings__hubz_contacts_status
+msgid "Contact sync status"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.res_config_settings_view_form
+msgid "Contacts"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact_sync.py:0
+#, python-format
+msgid "Contacts synced from Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_chat_log__conversation_id
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel_line__conversation_id
+msgid "Conversation"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Copied from Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+msgid "Create Odoo contact"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_chat_log__create_uid
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_connection__create_uid
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__create_uid
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact_history__create_uid
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_event__create_uid
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel__create_uid
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel_line__create_uid
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_unlink_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_chat_log__create_date
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_connection__create_date
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__create_date
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact_history__create_date
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_event__create_date
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel__create_date
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel_line__create_date
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_unlink_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_event.py:0
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__kind__customer
+#, python-format
+msgid "Customer"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__zalo_uid
+msgid ""
+"Customer id seen from this company number. Each company number sees another "
+"UID for the same person."
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_search
+msgid "Customers"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Data check"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Default"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Default now"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_connection__status__deleted
+msgid "Deleted"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_connection__departments
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__departments
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel_line__departments
+#, python-format
+msgid "Department"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_connection__departments
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__departments
+msgid ""
+"Departments the company Zalo number is given to on Hubz (Hubz › Staff › "
+"Departments)."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact_history__details
+msgid "Details"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_quick_message.js:0
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_connection__status__disconnected
+#, python-format
+msgid "Disconnected"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_chat_log__display_name
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_connection__display_name
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__display_name
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact_history__display_name
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_event__display_name
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel__display_name
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel_line__display_name
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_unlink_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact_history__kind__check
+msgid "Duplicate check"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact_sync.py:0
+#, python-format
+msgid "Edits of %(contact)s sent to Hubz: %(fields)s"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact_sync.py:0
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__email
+#, python-format
+msgid "Email"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_res_users__hubz_email
+msgid ""
+"Email of this person's staff account on Hubz. Zalo messages sent from Odoo "
+"go out under that name and follow that account's permissions. Empty: the "
+"user's email, then the login."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_unlink_wizard__new_main_id
+msgid "Empty: the contact has no main Hubz Contact until one is chosen."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_event__event_id
+msgid "Event"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.res_config_settings_view_form
+msgid ""
+"Every Hubz customer (customers, Zalo phonebook, walk-ins; not Zalo groups) "
+"is copied into Contacts › Hubz Contacts every 5 minutes, one per company "
+"Zalo number. Odoo contacts are never created or changed by the sync: link "
+"Hubz Contacts to them in their Hubz tab. Edits of a linked contact (name, "
+"phone, email, notes, tags, salesperson) go to its main Hubz Contact."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__gender__female
+msgid "Female"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.view_res_partner_filter_hubz
+msgid "Female (Zalo)"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "File"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_main_is_friend
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__is_friend
+msgid "Friends"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact_history__kind__sync
+msgid "From Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__gender
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_gender
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_gender
+#: model_terms:ir.ui.view,arch_db:hubz_connector.view_res_partner_filter_hubz
+msgid "Gender (Zalo)"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Hide link management"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#. odoo-python
+#: code:addons/hubz_connector/models/res_config_settings.py:0
+#: code:addons/hubz_connector/static/src/hubz_app/hubz_app.xml:0
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#: model:ir.actions.client,name:hubz_connector.action_hubz_app
+#: model:ir.module.category,name:hubz_connector.module_category_hubz
+#: model:ir.ui.menu,name:hubz_connector.menu_hubz_root
+#: model_terms:ir.ui.view,arch_db:hubz_connector.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:hubz_connector.view_users_form
+#, python-format
+msgid "Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_config_settings__hubz_url
+msgid "Hubz API address"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact_history__hubz_contact_id
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_unlink_wizard__hubz_contact_id
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_tree
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_unlink_wizard_view_form
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__name
+#, python-format
+msgid "Hubz Contact"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_chat_log__hubz_contact_rec_id
+msgid "Hubz Contact Rec"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model,name:hubz_connector.model_hubz_contact_history
+msgid "Hubz Contact history"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: model:ir.actions.act_window,name:hubz_connector.action_hubz_contacts
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_contact_ids
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_contact_ids
+#: model:ir.ui.menu,name:hubz_connector.menu_hubz_contacts
+#, python-format
+msgid "Hubz Contacts"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_res_partner__hubz_duplicate_count
+#: model:ir.model.fields,help:hubz_connector.field_res_users__hubz_duplicate_count
+msgid ""
+"Hubz Contacts that may be the same person as the linked ones (same Zalo "
+"account, same UID or same phone). Confirm or dismiss them in the Hubz tab."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_dirty_fields
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_dirty_fields
+msgid "Hubz Dirty Fields"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_pushed_tags
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_pushed_tags
+msgid "Hubz Pushed Tags"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.res_config_settings_view_form
+msgid "Hubz account"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model,name:hubz_connector.model_hubz_contact
+msgid "Hubz contact"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model,name:hubz_connector.model_hubz_contact_sync
+msgid "Hubz contact sync"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_connection__hubz_contact_ids
+#, python-format
+msgid "Hubz contacts"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_contact_id
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_contact_id
+msgid "Hubz customer"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_email
+msgid "Hubz email"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model,name:hubz_connector.model_hubz_event
+msgid "Hubz event"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.constraint,message:hubz_connector.constraint_hubz_event_event_uniq
+msgid "Hubz event already handled."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_connection__hubz_id
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__hubz_id
+msgid "Hubz id"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_quick_message.xml:0
+#, python-format
+msgid "Hubz is not connected yet (Settings › Hubz)."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_app/hubz_app.xml:0
+#, python-format
+msgid "Hubz is not connected yet."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid ""
+"Hubz is not connected yet. An administrator connects Odoo to Hubz in "
+"Settings › Hubz."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact_sync.py:0
+#: code:addons/hubz_connector/models/hubz_mixin.py:0
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid ""
+"Hubz is not connected. An administrator connects Odoo to Hubz in Settings › "
+"Hubz."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: model_terms:ir.ui.view,arch_db:hubz_connector.view_partner_form_hubz
+#, python-format
+msgid "Hubz links"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_config_settings__hubz_status
+msgid "Hubz status"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_sync_error
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_sync_error
+msgid "Hubz sync error"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact_sync.py:0
+#: code:addons/hubz_connector/models/hubz_mixin.py:0
+#: code:addons/hubz_connector/models/hubz_mixin.py:0
+#: code:addons/hubz_connector/models/res_partner.py:0
+#: code:addons/hubz_connector/models/res_partner.py:0
+#: code:addons/hubz_connector/models/res_partner.py:0
+#: code:addons/hubz_connector/models/res_partner.py:0
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "Hubz: %s"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model,name:hubz_connector.model_hubz_mixin
+msgid "Hubz: Zalo for a record with a customer"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.actions.server,name:hubz_connector.ir_cron_hubz_poll_ir_actions_server
+msgid "Hubz: pull Zalo events"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.actions.server,name:hubz_connector.ir_cron_hubz_contacts_ir_actions_server
+msgid "Hubz: sync contacts"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_chat_log__id
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_connection__id
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__id
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact_history__id
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_event__id
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel__id
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel_line__id
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_unlink_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+msgid "Identity"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_res_users__hubz_account_ids
+msgid ""
+"Ids of the company Zalo numbers this user may see on Hubz, comma separated."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_config_settings__hubz_api_key
+msgid "Integration key"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_unlink_wizard__is_main
+msgid "Is Main"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid ""
+"It is linked to another customer: if it is this person, use ⋮ › Change Odoo "
+"contact on it."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact_history__kind
+msgid "Kind"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_main_tags
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__tags
+msgid "Labels on Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_chat_log__last_at
+msgid "Last At"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_chat_log__write_uid
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_connection__write_uid
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__write_uid
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact_history__write_uid
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_event__write_uid
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel__write_uid
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel_line__write_uid
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_unlink_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_chat_log__write_date
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_connection__write_date
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__write_date
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact_history__write_date
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_event__write_date
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel__write_date
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel_line__write_date
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_unlink_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_main_last_message_at
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__last_message_at
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel_line__last_message
+#, python-format
+msgid "Last message"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel__line_ids
+msgid "Line"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_chat_log__lines
+msgid "Lines"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__link_state
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_search
+msgid "Link"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid ""
+"Link %s to an Odoo contact first, then confirm the others are the same "
+"person."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Link %s to an Odoo contact first."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Link Hubz Contact"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Link by phone number"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_config_settings__hubz_auto_link
+#: model_terms:ir.ui.view,arch_db:hubz_connector.res_config_settings_view_form
+msgid "Link customers by phone automatically"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Link it to"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Link to an Odoo contact"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Link to contact"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+msgid "Link to this contact"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__link_state__linked
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact_history__kind__link
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_search
+#, python-format
+msgid "Linked"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Linked Hubz Contacts"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Linked Hubz Contacts list"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Linked record"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+#, python-format
+msgid "Linked to"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Linked to %s"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.view_res_partner_filter_hubz
+msgid "Linked to Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Loading Zalo…"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_quick_message.xml:0
+#, python-format
+msgid "Loading…"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_config_settings__hubz_log_chatter
+#: model_terms:ir.ui.view,arch_db:hubz_connector.res_config_settings_view_form
+msgid "Log Zalo messages in chatter"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_chat_log__mail_message_id
+msgid "Mail Message"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__main_state__yes
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Main"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__is_main
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__main_hubz_contact_id
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__main_hubz_contact_id
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact_history__kind__main
+#, python-format
+msgid "Main Hubz Contact"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.js:0
+#, python-format
+msgid "Main Hubz Contact changed."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "Main Hubz Contact of %s"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__main_state
+msgid "Main Hubz Contact of its Odoo contact."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Main contact"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Make it the main Hubz Contact of"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Make it the main Hubz Contact of that contact"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+#, python-format
+msgid "Make main"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__gender__male
+msgid "Male"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.view_res_partner_filter_hubz
+msgid "Male (Zalo)"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.js:0
+#, python-format
+msgid "Marked as two different records."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__message_ids
+#, python-format
+msgid "Messages"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Messages and details"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.res_config_settings_view_form
+msgid ""
+"Messages of a conversation less than 30 minutes apart go into one note on "
+"the contact, with the Zalo channel they went through."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Move it to this customer"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Move the link"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Moved from %(old)s to %(new)s"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact_sync.py:0
+#, python-format
+msgid "Name"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_main_alias
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__zalo_alias
+msgid "Name in phonebook"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_res_partner__hubz_zalo_name
+#: model:ir.model.fields,help:hubz_connector.field_res_users__hubz_zalo_name
+msgid ""
+"Name in the phonebook of the company Zalo number, or the customer's Zalo "
+"name (main Hubz Contact)."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__name
+msgid "Name of the customer on Hubz."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__zalo_alias
+msgid ""
+"Name saved for the customer in the phonebook of the company Zalo number."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__zalo_name
+msgid "Name the customer uses on Zalo."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Name, phone number or UID…"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__search_any
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_search
+msgid "Name, phone or UID"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "New"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_unlink_wizard__new_main_id
+msgid "New main Hubz Contact"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid ""
+"No Hubz Contact linked yet. Use \"Add a link\" to choose among the customers"
+" synced from Hubz."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "No Hubz Contact matches. They appear after the contact sync."
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.actions.act_window,help:hubz_connector.action_hubz_contacts
+msgid "No Hubz Contact yet"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.res_config_settings_view_form
+msgid "No Hubz account? Try it free"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "No Odoo contact found."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_mixin.py:0
+#, python-format
+msgid "No Zalo conversation with %s that you can see yet."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_quick_message.xml:0
+#, python-format
+msgid "No Zalo conversation with this customer yet."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid ""
+"No Zalo customer with %s on Hubz yet. They appear after messaging one of "
+"your Zalo numbers."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "No longer the main Hubz Contact of %s"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "No main Hubz Contact for now"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.js:0
+#, python-format
+msgid "No main Hubz Contact for now."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_quick_message.xml:0
+#, python-format
+msgid "No message yet in this channel."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "No warning"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_unlink_wizard_view_form
+msgid "None until one is chosen"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_config_settings.py:0
+#, python-format
+msgid "Not connected"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_list_cells.xml:0
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__link_state__unlinked
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__main_state__none
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_search
+#, python-format
+msgid "Not linked"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.view_res_partner_filter_hubz
+msgid "Not linked to Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Not linked to a Zalo customer on Hubz."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_quick_message.xml:0
+#, python-format
+msgid "Not sent"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact_sync.py:0
+#, python-format
+msgid "Not synced yet"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact_sync.py:0
+#, python-format
+msgid "Notes"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_main_note
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__note
+msgid "Notes on Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Nothing recorded yet."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid ""
+"Nothing to check: no other Hubz Contact has the same UID, phone number or "
+"Zalo account."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Now linked to:"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_connection__phone
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel_line__account_phone
+msgid "Number"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_contact_count
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_contact_count
+msgid "Number of Hubz Contacts"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__duplicate_count
+msgid "Number of possible duplicates"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+msgid "Odoo"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__partner_id
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact_history__partner_id
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_unlink_wizard__partner_id
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_search
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_tree
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_unlink_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+#, python-format
+msgid "Odoo contact"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__partner_id
+#: model:ir.model.fields,help:hubz_connector.field_hubz_unlink_wizard__partner_id
+msgid "Odoo contact this Hubz Contact is linked to (at most one)."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Odoo contact ·"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Odoo contact –"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__matching_partner_ids
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+msgid "Odoo contacts with this phone"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.res_config_settings_view_form
+msgid ""
+"Off: the note only says who wrote when; the text is read in the Hubz panel, which follows\n"
+"                                    each person's rights per Zalo number. Turn on only if everyone who can open contacts in\n"
+"                                    Odoo may read every Zalo channel."
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+msgid "On Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__kind
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_kind
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_kind
+msgid "On Hubz as"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact_sync.py:0
+#, python-format
+msgid "Only an administrator can sync contacts with Hubz."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Open Odoo contact"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_app/hubz_app.xml:0
+#, python-format
+msgid "Open Settings"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Open conversation"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "Open the Hubz Contact to link first."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_quick_message.xml:0
+#, python-format
+msgid "Open the Hubz links tab"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Open the Odoo contact, then add the link from its Hubz tab."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_quick_message.xml:0
+#, python-format
+msgid "Open the whole conversation"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_app/hubz_app.xml:0
+#, python-format
+msgid "Opening Hubz…"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_unlink_wizard__other_ids
+msgid "Other"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Other links"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Other record"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_chat_log__partner_id
+msgid "Partner"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.res_config_settings_view_form
+msgid ""
+"Paste the integration key created in Hubz › Integrations (company owner)."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__owner_email
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_owner_email
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_owner_email
+msgid "Person in charge on Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact_sync.py:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__phone
+#, python-format
+msgid "Phone"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_connection__phone_display
+msgid "Phone number"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Possible duplicate"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Possible duplicate found"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__duplicate_ids
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_duplicate_ids
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_duplicate_ids
+msgid "Possible duplicates"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel__res_id
+msgid "Res"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel__res_model
+msgid "Res Model"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact_sync.py:0
+#, python-format
+msgid "Salesperson"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Same UID on the same Zalo channel"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Same Zalo account, another Zalo channel"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.view_users_form
+msgid "Same as the user email"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__zalo_global_id
+msgid ""
+"Same for every company number: two Hubz Contacts with the same global id are"
+" the same Zalo account."
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+msgid "Same person"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Same phone number"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.res_config_settings_view_form
+msgid "Save and test connection"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.js:0
+#, python-format
+msgid "Save the contact first."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Save the contact to link Hubz Contacts to it."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__search_text
+msgid "Search Text"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Search an Odoo contact…"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Search results"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Search the Hubz Contacts synced into Odoo. No need to type a UID."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "Searching…"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "See more: manage the links"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_mixin.py:0
+#, python-format
+msgid "Send by Zalo from which channel?"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model,name:hubz_connector.model_hubz_send_channel_line
+msgid "Send by Zalo: a channel"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model,name:hubz_connector.model_hubz_send_channel
+msgid "Send by Zalo: choose the channel"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_quick_message.xml:0
+#, python-format
+msgid "Send from"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_send_channel_view_form
+msgid "Send from this channel"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_quick_message.xml:0
+#, python-format
+msgid "Send through"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Sending from"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_mixin.py:0
+#, python-format
+msgid "Sent by Zalo to %(name)s via %(number)s."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_mixin.py:0
+#, python-format
+msgid "Sent by Zalo."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_quick_message.js:0
+#, python-format
+msgid "Sent through %s."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_mixin.py:0
+#, python-format
+msgid "Set a customer first."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_mixin.py:0
+#, python-format
+msgid "Set a customer with a phone number first."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Showing"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__partner_sort
+msgid "Sort key (Odoo contact)"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_sort_name
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_sort_name
+msgid "Sort key (contact name)"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__sort_name
+msgid "Sort key (name)"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Source:"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_event.py:0
+#, python-format
+msgid "Staff"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_connection__status
+msgid "Status"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact_history__summary
+msgid "Summary"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_sync/hubz_sync_menu.xml:0
+#, python-format
+msgid "Sync all contacts from Hubz again"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_sync/hubz_sync_menu.xml:0
+#, python-format
+msgid "Sync contacts from Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.res_config_settings_view_form
+msgid "Sync contacts now"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_config_settings__hubz_sync_contacts
+#: model_terms:ir.ui.view,arch_db:hubz_connector.res_config_settings_view_form
+msgid "Sync contacts with Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.js:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__history_ids
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+#, python-format
+msgid "Sync history"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__synced_at
+#, python-format
+msgid "Synced"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_sync/hubz_sync_menu.js:0
+#, python-format
+msgid "Syncing contacts from Hubz…"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_sync/hubz_sync_menu.js:0
+#, python-format
+msgid "Syncing every contact from Hubz…"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact_sync.py:0
+#, python-format
+msgid "Tags"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_res_partner__hubz_pushed_tags
+#: model:ir.model.fields,help:hubz_connector.field_res_users__hubz_pushed_tags
+msgid "Tags of the contact when they were last sent to Hubz (JSON)."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_res_partner__main_hubz_contact_id
+#: model:ir.model.fields,help:hubz_connector.field_res_users__main_hubz_contact_id
+msgid ""
+"The Hubz Contact this contact's edits (name, phone, email, notes, tags, "
+"salesperson) go to on Hubz, and whose Zalo profile is shown here. It is a "
+"reference only: a Zalo message always goes out through the conversation that"
+" is open."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "The Hubz data is kept."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "The Odoo customer is not deleted."
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.actions.act_window,help:hubz_connector.action_hubz_contacts
+msgid ""
+"The contact sync copies the customers of Hubz here (Settings › Hubz › Sync contacts, or the gear menu ›\n"
+"               Sync contacts from Hubz). Link them to Odoo contacts from the Hubz tab of a contact."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_quick_message.xml:0
+#, python-format
+msgid ""
+"The customer talks to several of your Zalo channels: choose the one to send "
+"from."
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_send_channel_view_form
+msgid ""
+"The customer talks to several of your company Zalo numbers. The document goes out through the channel\n"
+"                    you choose, in that conversation."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "The main Hubz Contact must be one of the Hubz Contacts linked to %s."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__is_main
+msgid ""
+"The main Hubz Contact of the Odoo contact: edits of the Odoo contact go to "
+"it on Hubz. Messages always go out through the conversation that is open, "
+"not through the main one."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "The message history stays on Hubz."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#: code:addons/hubz_connector/wizard/hubz_unlink_wizard.py:0
+#, python-format
+msgid "The new main Hubz Contact must be linked to %s."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "These are two different records"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.constraint,message:hubz_connector.constraint_hubz_contact_hubz_id_uniq
+msgid "This Hubz customer is already in Odoo."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "This Odoo contact no longer exists."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid ""
+"This Zalo channel is not one of this customer's, or you cannot see it on "
+"Hubz."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.constraint,message:hubz_connector.constraint_hubz_connection_hubz_id_uniq
+msgid "This company Zalo number is already in Odoo."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_quick_message.xml:0
+#, python-format
+msgid "This customer is not linked to any Hubz Contact yet."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#, python-format
+msgid "This is the main Hubz Contact. Choose the new main one:"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact_history__kind__push
+msgid "To Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_duplicate_count
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_duplicate_count
+msgid "To check"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "To check for duplicates"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "To handle"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_dirty
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_dirty
+msgid "To send to Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+msgid "Two different records"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_event__type
+msgid "Type"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "Type a message first."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_quick_message.js:0
+#, python-format
+msgid "Type a message… (Ctrl+Enter to send)"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_main_uid
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__zalo_uid
+msgid "UID"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "UID:"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_unlink_wizard_view_form
+#, python-format
+msgid "Unlink"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.js:0
+#, python-format
+msgid "Unlink Hubz Contact?"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model,name:hubz_connector.model_hubz_unlink_wizard
+msgid "Unlink a Hubz Contact"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact_history__kind__unlink
+msgid "Unlinked"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Unlinked from %s"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Updated from Hubz: %s"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model,name:hubz_connector.model_res_users
+#: model:res.groups,name:hubz_connector.group_hubz_user
+msgid "User"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_quick_message.js:0
+#, python-format
+msgid "View only"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_connection__status__pending_qr
+msgid "Waiting for QR"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__kind__visitor
+msgid "Walk-in"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid ""
+"Warnings about the same UID, the same phone number or the same Zalo account "
+"as a linked record."
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+msgid "When"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Whole conversation of this number"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__duplicate_reason
+msgid "Why"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel_line__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_unlink_wizard_view_form
+#, python-format
+msgid "You are unlinking:"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "You cannot see this customer on Hubz (no access to their Zalo number)."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_quick_message.xml:0
+#, python-format
+msgid "You cannot see this customer's Zalo channels on Hubz."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#: code:addons/hubz_connector/models/res_users.py:0
+#, python-format
+msgid "You do not have access to Hubz."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid ""
+"You may not send from %s: the number is disconnected or view only for you."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_mixin.py:0
+#, python-format
+msgid "You may not send from this Zalo channel."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_mixin.py:0
+#, python-format
+msgid ""
+"You may not send to %(name)s from any of their Zalo channels (%(channels)s):"
+" they belong to another department, are view only for you, or are "
+"disconnected."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_quick_message.js:0
+#, python-format
+msgid "You may only read this channel."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#: code:addons/hubz_connector/models/res_partner.py:0
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_list_cells.xml:0
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_zalo_name
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_zalo_name
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+#, python-format
+msgid "Zalo"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Zalo account"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_main_channel_id
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_connection__name
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__connection_id
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_send_channel_line__account_name
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_search
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_tree
+msgid "Zalo channel"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#: model:ir.actions.act_window,name:hubz_connector.action_hubz_connections
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_channels_label
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_channels_label
+#: model:ir.ui.menu,name:hubz_connector.menu_hubz_connections
+#, python-format
+msgid "Zalo channels"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Zalo channels of this customer"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_event.py:0
+#: code:addons/hubz_connector/models/hubz_event.py:0
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+#, python-format
+msgid "Zalo conversation"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.module.category,description:hubz_connector.module_category_hubz
+msgid "Zalo conversations from Hubz inside Odoo"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Zalo conversations on Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Zalo customer"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__zalo_global_id
+msgid "Zalo global id"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "Zalo message"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "Zalo message to %s"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_main_zalo_name
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__zalo_name
+msgid "Zalo name"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_account_ids
+msgid "Zalo numbers on Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__kind__friend
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_search
+msgid "Zalo phonebook"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_main_image
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__image_128
+msgid "Zalo picture"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model,name:hubz_connector.model_hubz_chat_log
+msgid "Zalo session in chatter"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_event.py:0
+#, python-format
+msgid "[File] %s"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "has the same information as a linked record ("
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "link(s)"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid ""
+"link(s). The main one is a reference only: a message always goes out through"
+" the conversation that is open."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "message"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_config_settings.py:0
+#, python-format
+msgid "real time (webhook)"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_event.py:0
+#, python-format
+msgid "replied"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_config_settings.py:0
+#, python-format
+msgid "syncing every minute"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_config_settings.py:0
+#, python-format
+msgid "syncing every minute (Hubz cannot reach %s)"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_event.py:0
+#, python-format
+msgid "via %s"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_event.py:0
+#, python-format
+msgid "wrote"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_list_cells.xml:0
+#, python-format
+msgid "· UID"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
+#, python-format
+msgid "— None —"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_contact_view_form
+msgid "Open the customer's record"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_partner__hubz_main_phone
+msgid "Phone (Zalo)"
+msgstr ""
+
+#. module: hubz_connector
+#: model_terms:ir.ui.view,arch_db:hubz_connector.view_partner_form_hubz
+msgid "Zalo profile"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Message on Zalo"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Hubz finds this phone number on Zalo and opens a chat from the company number you choose."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "To"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "From number"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Opening…"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Start chatting"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "No conversation yet"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "This Zalo customer is not linked to this record."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "Use a phone number of this contact."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "This Zalo account is already linked to %s. Open that contact to chat."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__main_state__no
+msgid "Secondary"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__main_state__only
+msgid "Only one"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__duplicate_label
+msgid "Check"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__duplicate_label
+msgid "Possible duplicates to check (same Zalo account or same phone on another Odoo contact)."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__main_state
+msgid "Main: the main Hubz Contact of an Odoo contact linked to several. Secondary: another Hubz Contact of that Odoo contact. Only one: the Odoo contact has just this Hubz Contact."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Possible duplicate (%s)"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Linked to %s: same Zalo account as %s"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__main_state
+msgid "Link role"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/common.py:0
+#, python-format
+msgid "Your Hubz email (%s) is not an active staff member of the company on Hubz. Ask the business owner to add it in Hubz › Staff, or change the Hubz email of your user in Odoo (Settings › Users › Hubz tab)."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_connection.py:0
+#, python-format
+msgid "%s (deleted)"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_mail_message__hubz_account_id
+msgid "Zalo number on Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_contacts_limited
+msgid "Hubz Contacts limited to their customers"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_visible_contact_ids
+msgid "Hubz Contacts they may see"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_event.py:0
+#, python-format
+msgid "replied, not delivered"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_event.py:0
+#, python-format
+msgid "not delivered"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "You cannot message from any connected company Zalo number on Hubz. Ask the business owner to give your department or team a number with the Reply right (Hubz › Permissions), or to reconnect the number."
+msgstr ""

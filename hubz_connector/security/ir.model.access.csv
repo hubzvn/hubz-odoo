@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hubz_event_system,hubz.event system,model_hubz_event,base.group_system,1,1,1,1
+access_hubz_chat_log_system,hubz.chat.log system,model_hubz_chat_log,base.group_system,1,1,1,1
+access_hubz_send_channel_user,hubz.send.channel user,model_hubz_send_channel,group_hubz_user,1,1,1,0
+access_hubz_send_channel_line_user,hubz.send.channel.line user,model_hubz_send_channel_line,group_hubz_user,1,1,1,0
+access_hubz_unlink_wizard_user,hubz.unlink.wizard user,model_hubz_unlink_wizard,group_hubz_user,1,1,1,0
+access_hubz_contact_user,hubz.contact user,model_hubz_contact,group_hubz_user,1,1,0,0
+access_hubz_contact_system,hubz.contact system,model_hubz_contact,base.group_system,1,1,1,1
+access_hubz_connection_user,hubz.connection user,model_hubz_connection,base.group_user,1,0,0,0
+access_hubz_connection_system,hubz.connection system,model_hubz_connection,base.group_system,1,1,1,1
+access_hubz_contact_history_user,hubz.contact.history user,model_hubz_contact_history,group_hubz_user,1,0,0,0
+access_hubz_contact_history_system,hubz.contact.history system,model_hubz_contact_history,base.group_system,1,1,1,1
