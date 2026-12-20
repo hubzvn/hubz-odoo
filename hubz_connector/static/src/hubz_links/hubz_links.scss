@@ -1,0 +1,385 @@
+// "Hubz links" tab, link dialogs and Hubz Contacts list: light cards, pills, clear actions.
+.o_hubz_links,
+.o_hubz_dialog,
+.o_hubz_cell,
+.o_hubz_menu {
+    --hubz-border: #{$border-color};
+    --hubz-muted: #{$text-muted};
+    --hubz-main: #198754;
+}
+
+.o_field_widget.o_field_hubz_links {
+    display: block;
+    width: 100%;
+}
+
+.o_hubz_unlink.btn-link {
+    color: #d92d20;
+    &:hover {
+        color: #b42318;
+    }
+}
+
+.o_hubz_meta {
+    color: var(--hubz-muted);
+    font-size: 0.85em;
+}
+
+.o_hubz_avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: 0 0 32px;
+}
+
+.o_hubz_avatar.o_hubz_avatar_initials {
+    // list cells set their spans to display: block: keep the initials centred
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background: #e8eefc;
+    color: #3557c5;
+    font-weight: 600;
+    font-size: 0.8em;
+}
+
+.o_hubz_pill {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.78em;
+    font-weight: 600;
+    white-space: nowrap;
+    background: #f1f3f5;
+    color: #495057;
+    border: 1px solid #e2e5e8;
+}
+
+.o_hubz_pill_ok { background: #e6f6ec; color: #1e7b45; border-color: #c9ebd6; }
+.o_hubz_pill_main { background: #dff3e7; color: var(--hubz-main); border-color: #b9e3c9; }
+.o_hubz_pill_warn { background: #fff1e6; color: #b45309; border-color: #fbd9bd; }
+.o_hubz_pill_danger { background: #fdecec; color: #b42318; border-color: #f7cfcf; }
+
+.o_hubz_dept {
+    display: inline-block;
+    padding: 0 0.45rem;
+    border-radius: 6px;
+    font-size: 0.75em;
+    background: #eef4ff;
+    color: #2f54b5;
+}
+
+.o_hubz_ref {
+    padding: 0 0.45rem;
+    border-radius: 6px;
+    background: #eef4ff;
+    color: #2f54b5;
+    font-weight: 600;
+}
+
+.o_hubz_panel_box,
+.o_hubz_box {
+    border: 1px solid var(--hubz-border);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    background: $o-view-background-color;
+}
+
+.o_hubz_panel_box {
+    margin-top: 0.75rem;
+}
+
+.o_hubz_stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 0.9rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--hubz-border);
+}
+
+.o_hubz_stat_value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.o_hubz_check {
+    border: 1px solid #fbd9bd;
+    background: #fffaf5;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    margin-top: 0.6rem;
+}
+
+.o_hubz_section_title {
+    font-weight: 600;
+    color: var(--hubz-muted);
+    text-transform: uppercase;
+    font-size: 0.75em;
+    letter-spacing: 0.04em;
+}
+
+.o_hubz_summary {
+    border: 1px solid var(--hubz-border);
+    border-radius: 10px;
+}
+
+.o_hubz_summary_row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 0.9rem;
+    & + & {
+        border-top: 1px solid var(--hubz-border);
+    }
+}
+
+.o_hubz_filters {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.2rem;
+    border-radius: 999px;
+    background: #f1f3f5;
+    button {
+        border: 0;
+        background: transparent;
+        border-radius: 999px;
+        padding: 0.2rem 0.8rem;
+        font-size: 0.85em;
+        color: #495057;
+        &.active {
+            background: $o-view-background-color;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+            font-weight: 600;
+        }
+    }
+}
+
+.o_hubz_ok_line {
+    border-radius: 10px;
+    background: #f3faf6;
+    padding: 0.6rem 0.9rem;
+}
+
+.o_hubz_check_pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    > div {
+        border-radius: 10px;
+        background: $o-view-background-color;
+        border: 1px solid var(--hubz-border);
+        padding: 0.6rem 0.8rem;
+    }
+}
+
+.o_hubz_cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.o_hubz_card {
+    border: 1px solid var(--hubz-border);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    background: $o-view-background-color;
+    transition: box-shadow 0.15s ease;
+    &:hover {
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+}
+
+.o_hubz_card_main {
+    border: 2px solid var(--hubz-main);
+}
+
+.o_hubz_rows {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 1rem;
+    margin: 0.6rem 0;
+    dt {
+        font-weight: normal;
+        color: var(--hubz-muted);
+    }
+    dd {
+        margin: 0;
+        text-align: right;
+        font-weight: 600;
+    }
+}
+
+.o_hubz_fake_btn {
+    pointer-events: none;
+}
+
+.o_hubz_empty {
+    border: 1px dashed var(--hubz-border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: center;
+    color: var(--hubz-muted);
+    margin-top: 0.5rem;
+}
+
+.o_hubz_search {
+    position: relative;
+    > .oi {
+        position: absolute;
+        left: 0.9rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--hubz-muted);
+    }
+    > input {
+        padding-left: 2.3rem;
+        border-radius: 10px;
+        height: 2.6rem;
+    }
+}
+
+.o_hubz_results {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.o_hubz_checklist li {
+    margin-bottom: 0.35rem;
+    .oi {
+        width: 1.4rem;
+    }
+}
+
+.o_hubz_menu {
+    min-width: 220px;
+}
+
+.o_hubz_timeline {
+    li {
+        display: flex;
+        gap: 0.75rem;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid var(--hubz-border);
+    }
+    .o_hubz_ev_icon {
+        flex: 0 0 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #f1f3f5;
+    }
+    .o_hubz_ev_sync .o_hubz_ev_icon { background: #eef4ff; color: #2f54b5; }
+    .o_hubz_ev_push .o_hubz_ev_icon { background: #f3eefe; color: #6b3fc2; }
+    .o_hubz_ev_link .o_hubz_ev_icon,
+    .o_hubz_ev_main .o_hubz_ev_icon { background: #e6f6ec; color: #1e7b45; }
+    .o_hubz_ev_unlink .o_hubz_ev_icon { background: #fdecec; color: #b42318; }
+    .o_hubz_ev_check .o_hubz_ev_icon { background: #fff1e6; color: #b45309; }
+    .o_hubz_ev_details {
+        white-space: pre-line;
+        font-size: 0.85em;
+    }
+}
+
+.o_hubz_dialog .modal-footer {
+    gap: 0.5rem;
+}
+
+// Quick Zalo message (Odoo contact) and whole conversation (Hubz Contact).
+.o_field_widget.o_field_hubz_conversation {
+    display: block;
+    width: 100%;
+}
+
+.o_hubz_conversation .o_hubz_panel {
+    padding: 0 !important;
+}
+
+.o_hubz_quick {
+    min-height: 200px;
+    padding: 0.75rem 1rem;
+}
+
+.o_hubz_channels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.o_hubz_channel_chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1px solid $border-color;
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem;
+    background: $o-view-background-color;
+    &:hover {
+        border-color: $primary;
+    }
+    &.o_hubz_chip_active {
+        border-color: $primary;
+        background: rgba($primary, 0.08);
+        box-shadow: 0 0 0 1px $primary inset;
+    }
+    &.o_hubz_chip_off {
+        opacity: 0.7;
+    }
+}
+
+.o_hubz_bubbles {
+    border: 1px solid $border-color;
+    border-radius: 12px;
+    background: #f7f8fa;
+    padding: 0.75rem;
+    max-height: 340px;
+    min-height: 160px;
+    overflow-y: auto;
+    margin-bottom: 0.75rem;
+}
+
+.o_hubz_bubble_row {
+    display: flex;
+    margin: 0.25rem 0;
+    &.o_hubz_out {
+        justify-content: flex-end;
+        .o_hubz_bubble {
+            background: #e5efff;
+            border-color: #cfe0ff;
+        }
+    }
+}
+
+.o_hubz_bubble {
+    max-width: 75%;
+    background: #fff;
+    border: 1px solid $border-color;
+    border-radius: 14px;
+    padding: 0.4rem 0.75rem;
+}
+
+.o_hubz_bubble_failed {
+    border-color: #f7cfcf !important;
+}
+
+.o_hubz_bubble_text {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.o_hubz_bubble_by,
+.o_hubz_bubble_at {
+    font-size: 0.75em;
+    color: $text-muted;
+}
+
+.o_hubz_composer textarea {
+    border-radius: 10px;
+    resize: vertical;
+}

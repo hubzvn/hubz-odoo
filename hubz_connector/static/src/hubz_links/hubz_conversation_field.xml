@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="hubz_connector.HubzConversationField">
+        <div class="o_hubz_conversation w-100">
+            <HubzPanel t-if="this.props.record.resId" resModel="'hubz.contact'" resId="this.props.record.resId"/>
+        </div>
+    </t>
+</templates>

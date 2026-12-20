@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_hubz_zalo_account_user,hubz.zalo.account user,hubz.zalo.account,helpdesk.group_helpdesk_user,r,
+access_hubz_zalo_account_manager,hubz.zalo.account manager,hubz.zalo.account,helpdesk.group_helpdesk_manager,crud,

@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+access_hubz_event_system,hubz.event system,hubz.event,base.group_system,crud,
+access_hubz_chat_log_system,hubz.chat.log system,hubz.chat.log,base.group_system,crud,
+access_hubz_send_channel_user,hubz.send.channel user,hubz.send.channel,hubz_connector.group_hubz_user,cru,
+access_hubz_send_channel_line_user,hubz.send.channel.line user,hubz.send.channel.line,hubz_connector.group_hubz_user,cru,
+access_hubz_unlink_wizard_user,hubz.unlink.wizard user,hubz.unlink.wizard,hubz_connector.group_hubz_user,cru,
+access_hubz_contact_user,"Hubz Contacts: numbers the user may see on Hubz",hubz.contact,hubz_connector.group_hubz_user,ru,"['|', ('connection_id', '=', False), ('connection_id.hubz_visible', '=', True)]"
+access_hubz_contact_system,"Hubz Contacts: administrators see all",hubz.contact,base.group_system,crud,
+access_hubz_connection_user,"Zalo channels: numbers the user may see on Hubz",hubz.connection,base.group_user,r,"[('hubz_visible', '=', True)]"
+access_hubz_connection_system,"Zalo channels: administrators see all",hubz.connection,base.group_system,crud,
+access_hubz_contact_history_user,hubz.contact.history user,hubz.contact.history,hubz_connector.group_hubz_user,r,
+access_hubz_contact_history_system,hubz.contact.history system,hubz.contact.history,base.group_system,crud,

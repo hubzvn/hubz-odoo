@@ -1,0 +1,13 @@
+/* Hubz button in the chatter top bar, compact form (icon only). The o_hubz_compact class is set from JS when the bar
+   would overflow (see chatter_patch.js). Padding is set directly: Odoo 17 ships Bootstrap without --btn-padding-x. */
+.o-mail-Chatter-topbar .o-mail-Chatter-hubz.o_hubz_compact {
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+    margin-right: 0.1rem !important;
+}
+.o-mail-Chatter-hubz.o_hubz_compact .o_hubz_btn_label {
+    display: none;
+}
+.o-mail-Chatter-hubz.o_hubz_compact .o_hubz_btn_icon {
+    margin-right: 0;
+}

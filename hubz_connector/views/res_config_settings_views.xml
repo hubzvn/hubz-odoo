@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.hubz</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Hubz" string="Hubz" name="hubz_connector" groups="base.group_system">
+                    <block title="Connection" name="hubz_connection">
+                        <setting id="hubz_account" string="Hubz account"
+                                 help="Paste the integration key created in Hubz › Integrations (company owner).">
+                            <div class="content-group">
+                                <div class="row mt8">
+                                    <label for="hubz_url" class="col-lg-4 o_light_label"/>
+                                    <field name="hubz_url"/>
+                                </div>
+                                <div class="row">
+                                    <label for="hubz_api_key" class="col-lg-4 o_light_label"/>
+                                    <field name="hubz_api_key" password="True"/>
+                                </div>
+                                <div class="mt8 text-muted">
+                                    <field name="hubz_status" readonly="1"/>
+                                </div>
+                                <div class="mt8">
+                                    <button name="action_hubz_test" type="object" string="Save and test connection" class="btn-link" icon="oi-arrow-right"/>
+                                    <a href="https://app.hubz.vn/signup?ref=odoo" target="_blank" class="ms-3">No Hubz account? Try it free</a>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Contacts" name="hubz_contacts">
+                        <setting id="hubz_sync_contacts" string="Sync contacts with Hubz"
+                                 help="Every Hubz customer (customers, Zalo phonebook, walk-ins; not Zalo groups) is copied into Contacts › Hubz Contacts every 5 minutes, one per company Zalo number. Odoo contacts are never created or changed by the sync: link Hubz Contacts to them in their Hubz tab. Edits of a linked contact (name, phone, email, notes, tags, salesperson) go to its main Hubz Contact.">
+                            <field name="hubz_sync_contacts"/>
+                            <div class="mt8 text-muted" invisible="not hubz_sync_contacts">
+                                <field name="hubz_contacts_status" readonly="1"/>
+                            </div>
+                            <div class="mt8" invisible="not hubz_sync_contacts">
+                                <button name="action_hubz_sync_contacts" type="object" string="Sync contacts now" class="btn-link" icon="sync"/>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Automation" name="hubz_automation">
+                        <setting id="hubz_log_chatter" string="Log Zalo messages in chatter"
+                                 help="Messages of a conversation less than 30 minutes apart go into one note on the contact, with the Zalo channel they went through.">
+                            <field name="hubz_log_chatter"/>
+                            <div class="mt8" invisible="not hubz_log_chatter">
+                                <field name="hubz_log_content" class="me-2"/>
+                                <label for="hubz_log_content"/>
+                                <div class="text-muted">
+                                    Off: the note only says who wrote when; the text is read in the Hubz panel, which follows
+                                    each person's rights per Zalo number. Turn on only if everyone who can open contacts in
+                                    Odoo may read every Zalo channel.
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="hubz_auto_link" string="Link customers by phone automatically"
+                                 help="A new Hubz Contact is linked to the Odoo contact with the same phone number, when exactly one has it. Nothing is created or merged.">
+                            <field name="hubz_auto_link"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

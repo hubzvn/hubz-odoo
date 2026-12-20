@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="hubz_connector.HubzLinksField">
+        <div class="o_hubz_links w-100">
+            <div t-if="!this.props.record.resId" class="o_hubz_empty">Save the contact to link Hubz Contacts to it.</div>
+            <p t-elif="this.state.loading and !this.state.data" class="text-muted my-3">Loading…</p>
+            <t t-elif="this.state.data">
+                <t t-set="d" t-value="this.state.data"/>
+
+                <!-- 1. Odoo contact and its Hubz link counts -->
+                <div class="o_hubz_panel_box">
+                    <div class="d-flex align-items-start justify-content-between">
+                        <div>
+                            <div class="fw-bold fs-5">Odoo contact – <t t-esc="d.partner.name"/></div>
+                            <div class="o_hubz_meta">Odoo contact · <t t-esc="d.partner.ref"/></div>
+                        </div>
+                        <span t-if="d.partner.active" class="o_hubz_pill o_hubz_pill_ok">Active</span>
+                        <span t-else="" class="o_hubz_pill">Archived</span>
+                    </div>
+                    <div class="o_hubz_section_title mt-3">Hubz links</div>
+                    <div class="o_hubz_stats">
+                        <div><div class="o_hubz_stat_value" t-esc="this.pad(d.count)"/><div class="o_hubz_meta">Hubz Contacts</div></div>
+                        <div><div class="o_hubz_stat_value" t-esc="this.pad(d.hasMain ? 1 : 0)"/><div class="o_hubz_meta">Main contact</div></div>
+                        <div><div class="o_hubz_stat_value" t-att-class="d.checks.length ? 'text-warning' : ''" t-esc="this.pad(d.checks.length)"/>
+                             <div class="o_hubz_meta">To check for duplicates</div></div>
+                    </div>
+                </div>
+
+                <!-- 2. Linked Hubz Contacts: summary, main Hubz Contact, "See more" opens the management -->
+                <div class="o_hubz_panel_box">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="fw-bold fs-6">Linked Hubz Contacts</div>
+                        <span class="o_hubz_pill o_hubz_pill_ok"><t t-esc="d.count"/> link(s)</span>
+                    </div>
+                    <div t-if="!d.links.length" class="o_hubz_empty mb-2">
+                        No Hubz Contact linked yet. Use "Add a link" to choose among the customers synced from Hubz.
+                    </div>
+                    <div t-else="" class="o_hubz_summary">
+                        <t t-foreach="d.links" t-as="card" t-key="card.id">
+                            <div class="o_hubz_summary_row">
+                                <div class="min-w-0">
+                                    <a href="#" class="fw-bold" t-on-click.prevent="() => this.run('open', card)">
+                                        <t t-esc="card.code"/> · <t t-esc="card.name"/>
+                                    </a>
+                                    <div class="o_hubz_meta">UID: <t t-esc="card.uid or '—'"/></div>
+                                    <div class="o_hubz_meta">Source: <t t-esc="card.channel or 'Zalo'"/><t t-if="card.departments.length"> (<t t-esc="card.departments.join(', ')"/>)</t></div>
+                                </div>
+                                <span t-if="card.isMain" class="o_hubz_pill o_hubz_pill_main">Default</span>
+                                <span t-else="" class="o_hubz_pill">Linked</span>
+                            </div>
+                        </t>
+                    </div>
+                    <div t-if="d.links.length" class="d-flex align-items-center justify-content-between gap-3 mt-2">
+                        <label class="o_hubz_meta mb-0" for="hubz_main_select">Main Hubz Contact</label>
+                        <select id="hubz_main_select" class="form-select form-select-sm w-auto fw-bold" t-on-change="this.onMainChange">
+                            <option value="" t-att-selected="!d.hasMain">— None —</option>
+                            <t t-foreach="d.links" t-as="card" t-key="card.id">
+                                <option t-att-value="card.id" t-att-selected="card.isMain"><t t-esc="card.code"/> – <t t-esc="card.phone or card.channel"/></option>
+                            </t>
+                        </select>
+                    </div>
+                    <button class="btn btn-outline-secondary w-100 mt-3" t-on-click="this.toggleManage">
+                        <t t-if="this.state.manage"><i class="oi me-1" data-icon="expand_less"/>Hide link management</t>
+                        <t t-else=""><i class="oi me-1" data-icon="expand_more"/>See more: manage the links</t>
+                    </button>
+                </div>
+
+                <!-- 3. Management: cards, add / make main / unlink / ⋮ -->
+                <div t-if="this.state.manage" class="o_hubz_panel_box">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                        <div>
+                            <div class="fw-bold fs-6">
+                                Linked Hubz Contacts list
+                                <span t-if="d.syncedAt" class="o_hubz_pill o_hubz_pill_ok ms-2">Synced <t t-esc="this.hubzDateTime(d.syncedAt)"/></span>
+                            </div>
+                            <div class="o_hubz_meta">Showing <t t-esc="this.visibleLinks.length"/> link(s). The main one is a reference only: a message always goes out through the conversation that is open.</div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button t-if="d.count" class="btn btn-outline-primary" t-on-click="this.quickMessage"><i class="oi me-1" data-icon="forum"/>Zalo message</button>
+                            <button class="btn btn-dark" t-on-click="this.addLink"><i class="oi me-1" data-icon="add"/>Add a link</button>
+                        </div>
+                    </div>
+                    <div class="o_hubz_filters my-2">
+                        <button t-att-class="{ 'active': this.state.filter === 'all' }" t-on-click="() => this.state.filter = 'all'">All</button>
+                        <button t-att-class="{ 'active': this.state.filter === 'main' }" t-on-click="() => this.state.filter = 'main'">Main</button>
+                        <button t-att-class="{ 'active': this.state.filter === 'other' }" t-on-click="() => this.state.filter = 'other'">Other links</button>
+                    </div>
+                    <div class="o_hubz_cards">
+                        <t t-foreach="this.visibleLinks" t-as="card" t-key="card.id">
+                            <div class="o_hubz_card" t-att-class="{ 'o_hubz_card_main': card.isMain }">
+                                <div class="d-flex align-items-center gap-2">
+                                    <t t-call="hubz_connector.HubzAvatar"/>
+                                    <a href="#" class="fw-bold" t-on-click.prevent="() => this.run('open', card)" t-esc="card.code"/>
+                                    <span t-if="card.isMain" class="o_hubz_pill o_hubz_pill_main ms-auto">Main Hubz Contact</span>
+                                    <span t-else="" class="o_hubz_pill ms-auto">Linked</span>
+                                    <button class="btn btn-link btn-sm px-1 text-muted" title="Actions"
+                                            t-on-click="(ev) => this.openMenu(ev, card)"><i class="oi" data-icon="more_vert"/></button>
+                                </div>
+                                <div class="fw-bold mt-2" t-esc="card.name"/>
+                                <div class="o_hubz_meta"><t t-if="card.uid">UID: <t t-esc="card.uid"/></t><t t-if="card.alias"> · <t t-esc="card.alias"/></t></div>
+                                <dl class="o_hubz_rows">
+                                    <dt>Phone</dt><dd t-esc="card.phone or '—'"/>
+                                    <dt>Zalo account</dt>
+                                    <dd>
+                                        <t t-esc="card.channel or '—'"/>
+                                        <span t-if="card.channelStatus and card.channelStatus !== 'connected'" class="o_hubz_pill o_hubz_pill_danger ms-1">Disconnected</span>
+                                    </dd>
+                                    <dt>Department</dt><dd t-esc="card.departments.join(', ') or '—'"/>
+                                    <t t-if="card.lastMessageAt"><dt>Last message</dt><dd t-esc="this.hubzDateTime(card.lastMessageAt)"/></t>
+                                </dl>
+                                <div class="d-flex align-items-center gap-2 pt-2 border-top">
+                                    <span t-if="card.isMain" class="btn btn-sm btn-light disabled o_hubz_fake_btn">Default now</span>
+                                    <button t-else="" class="btn btn-sm btn-outline-secondary" t-on-click="() => this.run('main', card)">Make main</button>
+                                    <button class="btn btn-sm btn-link o_hubz_unlink" t-on-click="() => this.run('unlink', card)">Unlink</button>
+                                    <button class="btn btn-sm btn-link ms-auto" t-on-click="() => this.run('open', card)" title="Whole conversation of this number">
+                                        <i class="oi me-1" data-icon="forum"/>Messages</button>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- 4. Data check: always shown; possible duplicates are confirmed or dismissed by a person, never automatically. -->
+                <div class="o_hubz_panel_box">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="fw-bold fs-6">Data check</div>
+                        <span t-if="d.checks.length" class="o_hubz_pill o_hubz_pill_warn">To handle</span>
+                        <span t-else="" class="o_hubz_pill o_hubz_pill_ok">No warning</span>
+                    </div>
+                    <div class="o_hubz_meta mb-2">Warnings about the same UID, the same phone number or the same Zalo account as a linked record.</div>
+                    <div t-if="!d.checks.length" class="o_hubz_ok_line">
+                        <i class="oi text-success me-2" data-icon="check_circle"/>Nothing to check: no other Hubz Contact has the same UID, phone number or Zalo account.
+                    </div>
+                    <t t-foreach="d.checks" t-as="check" t-key="check.linked.id + '-' + check.other.id">
+                        <div class="o_hubz_check">
+                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                <div class="fw-bold"><i class="oi text-warning me-2" data-icon="warning" title="Possible duplicate"/>Possible duplicate found</div>
+                                <span class="o_hubz_pill o_hubz_pill_warn">To handle</span>
+                            </div>
+                            <div class="o_hubz_meta mb-2">
+                                Hubz Contact <t t-esc="check.other.code"/> has the same information as a linked record (<strong t-esc="check.reason"/>).
+                            </div>
+                            <div class="o_hubz_check_pair">
+                                <div>
+                                    <div class="fw-bold">Linked record</div>
+                                    <div class="o_hubz_meta"><t t-esc="check.linked.code"/><t t-if="check.linked.uid"> · UID <t t-esc="check.linked.uid"/></t></div>
+                                    <div class="fw-bold mt-1" t-esc="check.linked.name"/>
+                                    <div t-esc="check.linked.phone or check.linked.channel"/>
+                                </div>
+                                <div>
+                                    <div class="fw-bold">Other record</div>
+                                    <div class="o_hubz_meta"><t t-esc="check.other.code"/><t t-if="check.other.uid"> · UID <t t-esc="check.other.uid"/></t></div>
+                                    <div class="fw-bold mt-1" t-esc="check.other.name"/>
+                                    <div t-esc="check.other.phone or check.other.channel"/>
+                                    <div t-if="check.other.partner" class="o_hubz_meta">Linked to <t t-esc="check.other.partner.name"/></div>
+                                </div>
+                            </div>
+                            <div class="o_hubz_meta mt-2">Check before creating a new link: one Zalo identity should belong to one customer.</div>
+                            <div class="d-grid gap-2 mt-2">
+                                <button class="btn btn-dark" t-att-disabled="this.state.busy or check.other.partner"
+                                        t-on-click="() => this.decide(check, true)">Confirm: same person, link it to this customer</button>
+                                <button class="btn btn-outline-secondary" t-att-disabled="this.state.busy"
+                                        t-on-click="() => this.decide(check, false)">These are two different records</button>
+                            </div>
+                            <div t-if="check.other.partner" class="o_hubz_meta mt-1">
+                                It is linked to another customer: if it is this person, use ⋮ › Change Odoo contact on it.
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>
