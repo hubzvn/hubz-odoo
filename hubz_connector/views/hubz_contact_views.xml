@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ======================================================================== Hubz Contacts -->
+    <record id="hubz_contact_view_search" model="ir.ui.view">
+        <field name="name">hubz.contact.search</field>
+        <field name="model">hubz.contact</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="search_any" string="Name, phone or UID"/>
+                <field name="connection_id"/>
+                <field name="partner_id"/>
+                <filter string="Not linked" name="unlinked" domain="[('partner_id', '=', False)]"/>
+                <filter string="Linked" name="linked" domain="[('partner_id', '!=', False)]"/>
+                <separator/>
+                <filter string="Customers" name="customers" domain="[('kind', '=', 'customer')]"/>
+                <filter string="Zalo phonebook" name="friends" domain="[('kind', '=', 'friend')]"/>
+                <group>
+                    <filter string="Zalo channel" name="group_connection" context="{'group_by': 'connection_id'}"/>
+                    <filter string="Odoo contact" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Link" name="group_link" context="{'group_by': 'link_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hubz_contact_view_tree" model="ir.ui.view">
+        <field name="name">hubz.contact.tree</field>
+        <field name="model">hubz.contact</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" class="o_hubz_list" js_class="hubz_contact_list">
+                <field name="code" column_invisible="1"/>
+                <field name="zalo_uid" column_invisible="1"/>
+                <field name="zalo_alias" column_invisible="1"/>
+                <field name="zalo_name" column_invisible="1"/>
+                <field name="avatar_key" column_invisible="1"/>
+                <field name="departments" column_invisible="1"/>
+                <!-- Sorting by these columns follows the Vietnamese alphabet (hubz.contact._order_to_sql). -->
+                <field name="name" string="Hubz Contact" widget="hubz_contact_cell"/>
+                <field name="phone"/>
+                <field name="connection_id" string="Zalo channel" widget="hubz_channel_cell"/>
+                <field name="partner_id" string="Odoo contact" widget="hubz_partner_link"/>
+                <field name="main_state" widget="badge" decoration-success="main_state == 'yes'" decoration-muted="main_state != 'yes'"/>
+                <field name="last_message_at" optional="hide"/>
+                <field name="hubz_id" string=" " widget="hubz_row_menu"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hubz_contact_view_form" model="ir.ui.view">
+        <field name="name">hubz.contact.form</field>
+        <field name="model">hubz.contact</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <button name="action_create_partner" type="object" string="Create Odoo contact" class="btn-primary"
+                            invisible="partner_id"/>
+                    <button name="action_set_main" type="object" string="Make main" invisible="not partner_id or is_main"/>
+                    <button name="action_unlink_partner" type="object" string="Unlink" invisible="not partner_id"/>
+                    <field name="link_state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_partner" type="object" class="oe_stat_button" icon="fa-user" invisible="not partner_id">
+                            <div class="o_stat_info">
+                                <div class="o_stat_text">Odoo contact</div>
+                                <div class="o_stat_value">Open the customer's record</div>
+                            </div>
+                        </button>
+                    </div>
+                    <field name="image_128" widget="image" class="oe_avatar" readonly="1"/>
+                    <div class="oe_title">
+                        <div class="text-muted"><field name="code"/></div>
+                        <h1><field name="name"/></h1>
+                        <span invisible="not is_main" class="badge text-bg-success">Main Hubz Contact</span>
+                    </div>
+                    <group>
+                        <group string="Odoo">
+                            <field name="partner_id" options="{'no_create': True}" domain="[('user_ids', '=', False)]"/>
+                            <field name="is_main" invisible="not partner_id"/>
+                        </group>
+                        <group string="Zalo channel">
+                            <field name="connection_id"/>
+                            <field name="departments" invisible="not departments"/>
+                        </group>
+                        <group string="Zalo">
+                            <field name="zalo_name"/>
+                            <field name="zalo_alias" invisible="not zalo_alias"/>
+                            <field name="phone"/>
+                            <field name="email" invisible="not email"/>
+                            <field name="gender" invisible="not gender"/>
+                            <field name="birthday" invisible="not birthday"/>
+                            <field name="birthday_text" invisible="birthday or not birthday_text"/>
+                            <field name="is_friend"/>
+                        </group>
+                        <group string="Identity">
+                            <field name="zalo_uid"/>
+                            <field name="zalo_global_id"/>
+                            <field name="kind"/>
+                            <field name="last_active_at"/>
+                            <field name="last_message_at"/>
+                            <field name="hubz_updated_at"/>
+                            <field name="hubz_id" groups="base.group_no_one"/>
+                        </group>
+                        <group string="On Hubz" invisible="not tags and not owner_email and not note">
+                            <field name="tags" invisible="not tags"/>
+                            <field name="owner_email" invisible="not owner_email"/>
+                            <field name="note" invisible="not note"/>
+                        </group>
+                    </group>
+                    <!-- Not linked yet: Odoo contacts with the same phone, linked in one click (never automatically merged). -->
+                    <div invisible="partner_id or not matching_partner_ids">
+                        <h5 class="mt-3">Odoo contacts with this phone</h5>
+                        <field name="matching_partner_ids" nolabel="1" readonly="1">
+                            <list create="0" delete="0" edit="0">
+                                <field name="display_name"/>
+                                <field name="phone"/>
+                                <field name="email"/>
+                                <button name="action_hubz_link_this" type="object" string="Link to this contact" icon="fa-link"
+                                        class="btn-link" context="{'hubz_contact_to_link': parent.id}"/>
+                            </list>
+                        </field>
+                    </div>
+                    <div invisible="not duplicate_count">
+                        <div class="alert alert-warning mt-3 mb-2" role="alert">
+                            <i class="fa fa-exclamation-triangle me-1" title="Possible duplicates"/>
+                            <strong>Possible duplicates</strong>: same UID on the same channel, same Zalo account, or same phone.
+                            A name alone is never a duplicate. Nothing is merged automatically.
+                        </div>
+                        <field name="duplicate_count" invisible="1"/>
+                        <field name="duplicate_ids" nolabel="1" readonly="1" context="{'hubz_duplicate_of': id}">
+                            <list create="0" delete="0" edit="0">
+                                <field name="code"/>
+                                <field name="name"/>
+                                <field name="zalo_uid"/>
+                                <field name="phone"/>
+                                <field name="connection_id"/>
+                                <field name="partner_id" string="Linked to"/>
+                                <field name="duplicate_reason"/>
+                                <button name="action_confirm_same" type="object" string="Same person" icon="fa-link"
+                                        class="btn-link" context="{'hubz_duplicate_of': parent.id}"/>
+                                <button name="action_mark_different" type="object" string="Two different records" icon="fa-times"
+                                        class="btn-link text-muted" context="{'hubz_duplicate_of': parent.id}"/>
+                            </list>
+                        </field>
+                    </div>
+                    <notebook>
+                        <!-- Detail per number: the whole conversation through this company Zalo number. -->
+                        <page string="Zalo conversation" name="conversation">
+                            <field name="hubz_id" widget="hubz_conversation" nolabel="1" readonly="1"/>
+                        </page>
+                        <page string="Sync history" name="history">
+                            <field name="history_ids" readonly="1">
+                                <list create="0" delete="0">
+                                    <field name="create_date" string="When"/>
+                                    <field name="kind" widget="badge"/>
+                                    <field name="summary"/>
+                                    <field name="details" optional="show"/>
+                                    <field name="partner_id" optional="show"/>
+                                    <field name="user_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hubz_contacts" model="ir.actions.act_window">
+        <field name="name">Hubz Contacts</field>
+        <field name="res_model">hubz.contact</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No Hubz Contact yet</p>
+            <p>The contact sync copies the customers of Hubz here (Settings › Hubz › Sync contacts, or the gear menu ›
+               Sync contacts from Hubz). Link them to Odoo contacts from the Hubz tab of a contact.</p>
+        </field>
+    </record>
+
+    <!-- ======================================================================== Company Zalo numbers -->
+    <record id="hubz_connection_view_tree" model="ir.ui.view">
+        <field name="name">hubz.connection.tree</field>
+        <field name="model">hubz.connection</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0">
+                <field name="name"/>
+                <field name="phone_display"/>
+                <field name="departments"/>
+                <field name="status" widget="badge" decoration-success="status == 'connected'" decoration-danger="status in ('disconnected', 'banned')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_hubz_connections" model="ir.actions.act_window">
+        <field name="name">Zalo channels</field>
+        <field name="res_model">hubz.connection</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- ======================================================================== Unlink -->
+    <record id="hubz_unlink_wizard_view_form" model="ir.ui.view">
+        <field name="name">hubz.unlink.wizard.form</field>
+        <field name="model">hubz.unlink.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="is_main" invisible="1"/>
+                <field name="other_ids" invisible="1"/>
+                <p>You are unlinking:</p>
+                <div class="border rounded p-3 mb-3">
+                    <div class="fw-bold fs-5"><field name="partner_id" readonly="1" options="{'no_open': True}"/></div>
+                    <div class="text-muted small">Odoo contact</div>
+                    <hr/>
+                    <div class="fw-bold"><field name="hubz_contact_id" readonly="1" options="{'no_open': True}"/></div>
+                    <div class="text-muted small">Hubz Contact</div>
+                </div>
+                <ul class="list-unstyled">
+                    <li><i class="fa fa-check-circle text-success me-2"/>The Hubz data is kept.</li>
+                    <li><i class="fa fa-check-circle text-success me-2"/>The Odoo contact is not deleted.</li>
+                    <li><i class="fa fa-info-circle text-info me-2"/>The message history stays on Hubz.</li>
+                </ul>
+                <group invisible="not is_main">
+                    <field name="new_main_id" options="{'no_create': True, 'no_open': True}"
+                           placeholder="None until one is chosen"/>
+                </group>
+                <footer>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                    <button name="action_confirm" type="object" string="Unlink" class="btn-danger"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ======================================================================== Menus (Contacts app) -->
+    <menuitem id="menu_hubz_contacts" name="Hubz Contacts" parent="contacts.menu_contacts" action="action_hubz_contacts"
+              sequence="5" groups="group_hubz_user"/>
+    <menuitem id="menu_hubz_connections" name="Zalo channels" parent="contacts.res_partner_menu_config"
+              action="action_hubz_connections" sequence="50" groups="base.group_system"/>
+</odoo>

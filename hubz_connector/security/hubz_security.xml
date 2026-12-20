@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_hubz" model="ir.module.category">
+        <field name="name">Hubz</field>
+        <field name="description">Zalo conversations from Hubz inside Odoo</field>
+        <field name="sequence">90</field>
+    </record>
+
+    <!-- Sees the Zalo panel and can link contacts. On by default for every internal user; what each person sees on
+         Hubz still follows their own Hubz staff account. -->
+    <record id="group_hubz_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="module_category_hubz"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+    <record id="base.group_user" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_hubz_user'))]"/>
+    </record>
+
+    <!-- Hubz Contacts and company Zalo numbers follow Hubz's rights per number: each person sees the ones of the numbers
+         they may see on Hubz (their department's channel), managers on Hubz see all. Odoo administrators see everything. -->
+    <record id="rule_hubz_contact_hubz_rights" model="ir.rule">
+        <field name="name">Hubz Contacts: numbers the user may see on Hubz</field>
+        <field name="model_id" ref="model_hubz_contact"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">['|', ('connection_id', '=', False), ('connection_id.hubz_id', 'in', (user.hubz_account_ids or '').split(','))]</field>
+    </record>
+    <record id="rule_hubz_contact_admin" model="ir.rule">
+        <field name="name">Hubz Contacts: administrators see all</field>
+        <field name="model_id" ref="model_hubz_contact"/>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_hubz_connection_hubz_rights" model="ir.rule">
+        <field name="name">Zalo channels: numbers the user may see on Hubz</field>
+        <field name="model_id" ref="model_hubz_connection"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">[('hubz_id', 'in', (user.hubz_account_ids or '').split(','))]</field>
+    </record>
+    <record id="rule_hubz_connection_admin" model="ir.rule">
+        <field name="name">Zalo channels: administrators see all</field>
+        <field name="model_id" ref="model_hubz_connection"/>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="hubz_connector.HubzApp">
+        <div class="o_hubz_app h-100 d-flex flex-column">
+            <p t-if="state.loading and !state.data" class="text-muted m-4">Opening Hubz…</p>
+            <div t-elif="!state.data.configured" class="m-4">
+                <div t-if="state.data.error" class="alert alert-warning" t-esc="state.data.error"/>
+                <div t-else="" class="alert alert-info">
+                    Hubz is not connected yet.
+                    <t t-if="state.data.isAdmin">Connect Odoo to Hubz in Settings › Hubz.
+                        <button class="btn btn-primary btn-sm ms-2" t-on-click="openSettings">Open Settings</button>
+                    </t>
+                    <t t-else="">An administrator connects Odoo to Hubz in Settings › Hubz.</t>
+                </div>
+            </div>
+            <div t-elif="state.data.error" class="alert alert-warning m-4" t-esc="state.data.error"/>
+            <iframe t-else="" t-ref="frame" class="o_hubz_app_frame flex-grow-1" t-att-src="state.data.url" title="Hubz"
+                    allow="clipboard-write; microphone; camera; notifications"/>
+        </div>
+    </t>
+</templates>
