@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_users_form" model="ir.ui.view">
+        <field name="name">res.users.form.inherit.hubz</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Hubz" name="hubz" groups="base.group_system">
+                    <group>
+                        <field name="hubz_email" placeholder="Same as the user email"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Contact form: the main Hubz Contact's Zalo profile next to phone and email, and the Hubz tab to manage links. -->
+    <record id="view_partner_form_hubz" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.hubz</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Quick messaging: message the customer right away through one of their Zalo channels. -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_hubz_quick_message" type="object" class="oe_stat_button" icon="fa-comments"
+                        invisible="not hubz_contact_count" groups="hubz_connector.group_hubz_user">
+                    <div class="o_stat_info"><span class="o_stat_text">Zalo message</span></div>
+                </button>
+            </xpath>
+            <!-- Right after "Contacts & Addresses", so it is easy to find. -->
+            <xpath expr="//page[@name='contact_addresses']" position="after">
+                <page string="Hubz links" name="hubz_links">
+                    <!-- Odoo 17: a field used in a modifier must also be in the view for every user. -->
+                    <field name="hubz_contact_id" invisible="1"/>
+                    <!-- Counts, possible duplicates, linked Hubz Contacts and their actions (static/src/hubz_links). -->
+                    <field name="hubz_contact_count" widget="hubz_links" nolabel="1" colspan="2"/>
+                    <group invisible="not hubz_dirty and not hubz_sync_error">
+                        <field name="hubz_dirty" invisible="not hubz_dirty"/>
+                        <field name="hubz_sync_error" invisible="not hubz_sync_error" class="text-danger"/>
+                    </group>
+                </page>
+            </xpath>
+            <!-- Zalo profile of the customer (main Hubz Contact), read only: what Hubz shows next to the conversation. -->
+            <xpath expr="//page[@name='contact_addresses']" position="after">
+                <page string="Zalo profile" name="hubz_profile" invisible="not main_hubz_contact_id">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <field name="hubz_main_image" widget="image" readonly="1" class="o_hubz_profile_pic" options="{'size': [72, 72]}"/>
+                        <div>
+                            <div class="fs-4 fw-bold"><field name="hubz_main_zalo_name" readonly="1"/></div>
+                            <div class="text-muted"><field name="hubz_main_channel_id" readonly="1" options="{'no_open': True}"/></div>
+                        </div>
+                    </div>
+                    <group>
+                        <group string="Zalo">
+                            <field name="hubz_main_alias" invisible="not hubz_main_alias"/>
+                            <field name="hubz_main_phone" invisible="not hubz_main_phone"/>
+                            <field name="hubz_gender" invisible="not hubz_gender"/>
+                            <field name="hubz_birthday" invisible="not hubz_birthday"/>
+                            <field name="hubz_birthday_text" invisible="hubz_birthday or not hubz_birthday_text"/>
+                            <field name="hubz_main_is_friend"/>
+                            <field name="hubz_main_last_active_at" invisible="not hubz_main_last_active_at"/>
+                            <field name="hubz_main_uid" invisible="not hubz_main_uid"/>
+                        </group>
+                        <group string="Hubz">
+                            <field name="main_hubz_contact_id" readonly="1"/>
+                            <field name="hubz_kind" invisible="not hubz_kind"/>
+                            <field name="hubz_main_tags" invisible="not hubz_main_tags"/>
+                            <field name="hubz_owner_email" invisible="not hubz_owner_email"/>
+                            <field name="hubz_main_last_message_at" invisible="not hubz_main_last_message_at"/>
+                            <field name="hubz_main_note" invisible="not hubz_main_note"/>
+                            <field name="hubz_main_updated_at" invisible="not hubz_main_updated_at"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Contact cards: Zalo name and channels under the name. -->
+    <record id="res_partner_kanban_view_hubz" model="ir.ui.view">
+        <field name="name">res.partner.kanban.inherit.hubz</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.res_partner_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='avatar_128']" position="after">
+                <field name="hubz_zalo_name"/>
+                <field name="hubz_channels_label"/>
+                <field name="hubz_gender"/>
+                <field name="hubz_birthday"/>
+            </xpath>
+            <xpath expr="//li[@t-if='record.email.raw_value']" position="after">
+                <li t-if="record.hubz_zalo_name.raw_value" class="d-block text-truncate">
+                    <span class="badge rounded-pill text-bg-primary me-1">Zalo</span><field name="hubz_zalo_name"/>
+                </li>
+                <li t-if="record.hubz_channels_label.raw_value" class="d-block text-truncate text-muted small">
+                    <i class="fa fa-comments-o me-1" title="Zalo channels"/><field name="hubz_channels_label"/>
+                </li>
+                <li t-if="record.hubz_gender.raw_value or record.hubz_birthday.raw_value" class="d-block text-truncate text-muted small">
+                    <field name="hubz_gender"/><t t-if="record.hubz_gender.raw_value and record.hubz_birthday.raw_value"> · </t><field name="hubz_birthday"/>
+                </li>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_tree_hubz" model="ir.ui.view">
+        <field name="name">res.partner.tree.inherit.hubz</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='email']" position="after">
+                <field name="hubz_zalo_name" optional="show"/>
+                <field name="hubz_channels_label" optional="show"/>
+                <field name="hubz_gender" optional="hide"/>
+                <field name="hubz_birthday" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Contacts list: filter by Hubz. -->
+    <record id="view_res_partner_filter_hubz" model="ir.ui.view">
+        <field name="name">res.partner.search.inherit.hubz</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='inactive']" position="before">
+                <filter string="Linked to Hubz" name="hubz_linked" domain="[('hubz_contact_ids', '!=', False)]"/>
+                <filter string="Not linked to Hubz" name="hubz_unlinked" domain="[('hubz_contact_ids', '=', False)]"/>
+                <separator/>
+                <filter string="Male (Zalo)" name="hubz_male" domain="[('hubz_gender', '=', 'male')]"/>
+                <filter string="Female (Zalo)" name="hubz_female" domain="[('hubz_gender', '=', 'female')]"/>
+                <filter string="Birthday this month (Zalo)" name="hubz_birthday_month"
+                        domain="[('hubz_birthday_month', '=', context_today().month)]"/>
+                <separator/>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter string="Gender (Zalo)" name="group_hubz_gender" context="{'group_by': 'hubz_gender'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

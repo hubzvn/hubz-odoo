@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="hubz_connector.HubzSyncContacts">
+        <DropdownItem class="'o_hubz_sync_contacts'" onSelected="() => this.sync(false)">
+            <img src="/hubz_connector/static/src/img/hubz-favicon.svg" alt="" class="me-1" style="width: 1em; height: 1em;"/>Sync contacts from Hubz
+        </DropdownItem>
+        <DropdownItem class="'o_hubz_sync_contacts_full'" onSelected="() => this.sync(true)">
+            <i class="fa fa-fw fa-refresh me-1"/>Sync all contacts from Hubz again
+        </DropdownItem>
+    </t>
+</templates>

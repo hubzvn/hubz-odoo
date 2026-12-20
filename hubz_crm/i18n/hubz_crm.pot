@@ -1,0 +1,48 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* hubz_crm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261102\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-06 01:02+0000\n"
+"PO-Revision-Date: 2026-11-06 01:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: hubz_crm
+#: model:ir.module.module,description:base.module_hubz_crm
+msgid ""
+"Adds the Hubz Zalo panel to CRM leads and opportunities. Installs itself "
+"with Hubz and CRM."
+msgstr ""
+
+#. module: hubz_crm
+#: model:ir.model.fields,field_description:hubz_crm.field_crm_lead__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: hubz_crm
+#: model:ir.module.module,shortdesc:base.module_hubz_crm
+msgid "Hubz – Zalo in CRM"
+msgstr ""
+
+#. module: hubz_crm
+#: model:ir.model.fields,field_description:hubz_crm.field_crm_lead__id
+msgid "ID"
+msgstr ""
+
+#. module: hubz_crm
+#: model:ir.model,name:hubz_crm.model_crm_lead
+msgid "Lead"
+msgstr ""
+
+#. module: hubz_crm
+#: model:ir.module.module,summary:base.module_hubz_crm
+msgid "Zalo chat with the customer in the lead / opportunity chatter."
+msgstr ""
