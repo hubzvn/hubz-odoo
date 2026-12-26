@@ -39,7 +39,9 @@
                 <field name="phone"/>
                 <field name="connection_id" string="Zalo channel" widget="hubz_channel_cell"/>
                 <field name="partner_id" string="Odoo contact" widget="hubz_partner_link"/>
-                <field name="main_state" widget="badge" decoration-success="main_state == 'yes'" decoration-muted="main_state != 'yes'"/>
+                <field name="main_state" widget="badge" decoration-success="main_state == 'yes'" decoration-info="main_state == 'only'"
+                       decoration-muted="main_state in ('no', 'none')"/>
+                <field name="duplicate_label" widget="badge" decoration-warning="duplicate_label" optional="show"/>
                 <field name="last_message_at" optional="hide"/>
                 <field name="hubz_id" string=" " widget="hubz_row_menu"/>
             </list>

@@ -9,7 +9,7 @@ from markupsafe import Markup, escape
 
 from odoo import _, api, fields, models
 
-from .common import get_param, hubz_client, is_configured, set_param
+from .common import get_param, hubz_client, hubz_lang, is_configured, set_param
 from .hubz_client import HubzError
 
 _logger = logging.getLogger(__name__)
@@ -35,6 +35,8 @@ class HubzEvent(models.Model):
         eid = int(event.get("id") or 0)
         if not eid:
             return False  # ping
+        # Webhook and polling job have no user language: write chatter notes (and tickets…) in the company's.
+        self = self.with_context(lang=hubz_lang(self.env))
         self.env.cr.execute(
             """INSERT INTO hubz_event (event_id, type, create_uid, write_uid, create_date, write_date)
                VALUES (%s, %s, %s, %s, now() at time zone 'UTC', now() at time zone 'UTC')
@@ -46,6 +48,8 @@ class HubzEvent(models.Model):
         data = event.get("data") or {}
         if event.get("type") == "message.created":
             self._on_message_created(data)
+        elif event.get("type") == "message.updated":
+            self._on_message_updated(data)
         return True
 
     @api.model
@@ -90,7 +94,22 @@ class HubzEvent(models.Model):
         # Linked: in the Odoo contact's chatter; not linked yet: in the Hubz Contact's own chatter.
         target = rec.partner_id or rec
         via = rec.connection_id.display_name if rec.connection_id else None
-        self.env["hubz.chat.log"].sudo()._append(target, data.get("conversation", {}).get("id"), data.get("contact") or {}, msg, via=via)
+        account = rec.connection_id.hubz_id or data.get("conversation", {}).get("accountId")
+        self.env["hubz.chat.log"].sudo()._append(target, data.get("conversation", {}).get("id"), data.get("contact") or {}, msg,
+                                                 via=via, account_id=account)
+
+    @api.model
+    def _on_message_updated(self, data):
+        """A message sent from Odoo or Hubz is logged when created, before Zalo answers. When Zalo refuses it (e.g. the
+        customer blocks messages from strangers) the chatter line says so; when it goes out on retry, back to "replied"
+        (UAT 25/11/2026: a failed message stayed "replied" in the chatter)."""
+        msg = data.get("message") or {}
+        if msg.get("direction") != "out" or get_param(self.env, "log_chatter") != "True"                 or data.get("conversation", {}).get("threadType") == "group":
+            return
+        rec = self.env["hubz.contact"].sudo().search([("hubz_id", "=", (data.get("contact") or {}).get("id"))], limit=1)
+        if rec:
+            self.env["hubz.chat.log"].sudo()._set_status(rec.partner_id or rec, data.get("conversation", {}).get("id"),
+                                                         data.get("contact") or {}, msg)
 
     @api.model
     def _cron_poll(self):
@@ -140,11 +159,12 @@ class HubzChatLog(models.Model):
         tz = pytz.timezone(self.env.user.tz or "Asia/Ho_Chi_Minh")
         at = self._msg_time(msg).astimezone(tz).strftime("%H:%M")
         who = contact.get("name") or _("Customer") if msg.get("direction") == "in" else (msg.get("sentBy") or {}).get("name") or _("Staff")
+        failed = msg.get("direction") == "out" and msg.get("status") == "failed"
         if get_param(self.env, "log_content") != "True":
             # Everyone who can open the contact in Odoo reads its chatter, whatever their rights on Hubz: by default only
             # who wrote when, through which channel; the text is read in the Hubz panel, which follows each person's
             # rights per number (accounting does not read the sales channel).
-            what = _("wrote") if msg.get("direction") == "in" else _("replied")
+            what = _("wrote") if msg.get("direction") == "in" else _("replied, not delivered") if failed else _("replied")
             return Markup("<p>%s <b>%s</b> %s</p>") % (at, who, what)
         if msg.get("text"):
             what = msg["text"]
@@ -152,10 +172,28 @@ class HubzChatLog(models.Model):
             what = _("[File] %s", msg["file"].get("name"))
         else:
             what = "[%s]" % (msg.get("kind") or "?")
+        if failed:
+            return Markup("<p>%s <b>%s:</b> %s <i>(%s)</i></p>") % (at, who, escape(what), _("not delivered"))
         return Markup("<p>%s <b>%s:</b> %s</p>") % (at, who, escape(what))
 
     @api.model
-    def _append(self, record, conversation_id, contact, msg, via=None):
+    def _set_status(self, record, conversation_id, contact, msg):
+        """Rewrite the chatter line of a message sent earlier when Hubz reports it failed (or went out on retry). The
+        line is found again from the message itself (time, sender, text); a line already rewritten is left as it is."""
+        key = "partner_id" if record._name == "res.partner" else "hubz_contact_rec_id"
+        log = self.search([(key, "=", record.id), ("conversation_id", "=", conversation_id)], limit=1)
+        if not log.mail_message_id:
+            return False
+        now = self._line(contact, msg)
+        before = self._line(contact, dict(msg, status="sent" if msg.get("status") == "failed" else "failed"))
+        body = str(log.mail_message_id.body or "")
+        if str(before) not in body or str(now) == str(before):
+            return False
+        log.mail_message_id.sudo().body = Markup(body.replace(str(before), str(now), 1))
+        return True
+
+    @api.model
+    def _append(self, record, conversation_id, contact, msg, via=None, account_id=None):
         # Group by the time the message was sent (not when Odoo received it), so late pulled events land in the right note.
         now = self._msg_time(msg).astimezone(pytz.utc).replace(tzinfo=None)
         line = self._line(contact, msg)
@@ -171,6 +209,8 @@ class HubzChatLog(models.Model):
         # Webhook events run as the public user: the note is written by OdooBot, as for events pulled by the scheduled job.
         message = record.message_post(body=header + line, message_type="comment", subtype_xmlid="mail.mt_note",
                                       author_id=self.env.ref("base.partner_root").id)
+        if account_id:
+            message.sudo().hubz_account_id = account_id
         vals = {"mail_message_id": message.id, "last_at": now, "lines": 1}
         if log:
             log.write(vals)

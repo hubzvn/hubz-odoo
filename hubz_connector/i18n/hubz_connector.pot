@@ -1210,9 +1210,9 @@ msgstr ""
 
 #. module: hubz_connector
 #. odoo-javascript
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__main_state__yes
 #: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
 #: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
-#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__main_state
 #, python-format
 msgid "Main"
 msgstr ""
@@ -1403,11 +1403,6 @@ msgstr ""
 #. module: hubz_connector
 #: model:ir.model.fields,field_description:hubz_connector.field_hubz_unlink_wizard__new_main_id
 msgid "New main Hubz Contact"
-msgstr ""
-
-#. module: hubz_connector
-#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__main_state__no
-msgid "No"
 msgstr ""
 
 #. module: hubz_connector
@@ -2429,11 +2424,6 @@ msgid "Wizard"
 msgstr ""
 
 #. module: hubz_connector
-#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__main_state__yes
-msgid "Yes"
-msgstr ""
-
-#. module: hubz_connector
 #. odoo-javascript
 #: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
 #: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_unlink_wizard_view_form
@@ -2734,4 +2724,168 @@ msgstr ""
 #. module: hubz_connector
 #: model_terms:ir.ui.view,arch_db:hubz_connector.view_partner_form_hubz
 msgid "Zalo profile"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Message on Zalo"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Hubz finds this phone number on Zalo and opens a chat from the company number you choose."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "To"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "From number"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Opening…"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Start chatting"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "No conversation yet"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "This Zalo customer is not linked to this record."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "Use a phone number of this contact."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "This Zalo account is already linked to %s. Open that contact to chat."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__main_state__no
+msgid "Secondary"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__main_state__only
+msgid "Only one"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__duplicate_label
+msgid "Check"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__duplicate_label
+msgid "Possible duplicates to check (same Zalo account or same phone on another Odoo contact)."
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__main_state
+msgid "Main: the main Hubz Contact of an Odoo contact linked to several. Secondary: another Hubz Contact of that Odoo contact. Only one: the Odoo contact has just this Hubz Contact."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Possible duplicate (%s)"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Linked to %s: same Zalo account as %s"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__main_state
+msgid "Link role"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/common.py:0
+#, python-format
+msgid "Your Hubz email (%s) is not an active staff member of the company on Hubz. Ask the business owner to add it in Hubz › Staff, or change the Hubz email of your user in Odoo (Settings › Users › Hubz tab)."
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_connection.py:0
+#, python-format
+msgid "%s (deleted)"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_mail_message__hubz_account_id
+msgid "Zalo number on Hubz"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_contacts_limited
+msgid "Hubz Contacts limited to their customers"
+msgstr ""
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_visible_contact_ids
+msgid "Hubz Contacts they may see"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_event.py:0
+#, python-format
+msgid "replied, not delivered"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_event.py:0
+#, python-format
+msgid "not delivered"
+msgstr ""
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "You cannot message from any connected company Zalo number on Hubz. Ask the business owner to give your department or team a number with the Reply right (Hubz › Permissions), or to reconnect the number."
 msgstr ""

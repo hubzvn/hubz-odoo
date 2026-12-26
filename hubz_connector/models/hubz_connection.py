@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Copyright (c) 2026 BMS Technology
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0)
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 
 from .hubz_utils import pretty_phone
 
@@ -31,10 +31,12 @@ class HubzConnection(models.Model):
         for rec in self:
             rec.phone_display = pretty_phone(rec.phone) if rec.phone else False
 
-    @api.depends("name", "phone")
+    @api.depends("name", "phone", "status")
     def _compute_display_name(self):
         for rec in self:
-            rec.display_name = " · ".join(filter(None, (rec.name, rec.phone_display)))
+            name = " · ".join(filter(None, (rec.name, rec.phone_display)))
+            # A number deleted on Hubz keeps its history, and may come back under the same name: tell the two apart.
+            rec.display_name = _("%s (deleted)", name) if rec.status == "deleted" else name
 
     @api.model
     def _upsert(self, account):
