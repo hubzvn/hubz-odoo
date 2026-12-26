@@ -31,7 +31,13 @@ class TestHubzCrm(TransactionCase):
 
     def test_lead_without_customer(self):
         lead = self.env["crm.lead"].create({"name": "Khách hỏi giá", "contact_name": "Nguyễn Thu Hà", "phone": "0987 654 321"})
-        self.assertEqual(lead.hubz_panel(), {"configured": True, "linked": False, "hasPhone": True})
+        # Not linked yet: link by phone, or message that phone on Zalo from a number the user may reply from.
+        with patch(CLIENT + ".accounts", return_value=[{"id": "a1", "name": "Zalo Kinh doanh", "phone": "0961111111", "departments": [], "status": "connected", "canReply": True},
+                                                       {"id": "a2", "name": "Zalo chỉ xem", "phone": "0972222222", "departments": [], "status": "connected", "canReply": False}]):
+            data = lead.hubz_panel()
+        self.assertEqual({k: data[k] for k in ("configured", "linked", "hasPhone")}, {"configured": True, "linked": False, "hasPhone": True})
+        self.assertEqual(data["phones"], [lead.partner_phone if "partner_phone" in lead._fields else lead.phone])
+        self.assertEqual([a["id"] for a in data["accounts"]], ["a1"], "view-only numbers cannot start a chat")
         with patch(CLIENT + ".find_contacts", return_value=[{"id": "c9", "name": "Thu Hà"}]), patch(CLIENT + ".link") as link:
             lead.action_hubz_link()
         self.assertTrue(lead.partner_id, "customer created from the lead")

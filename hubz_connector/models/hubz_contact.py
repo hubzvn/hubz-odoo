@@ -13,9 +13,10 @@ import logging
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.fields import Domain
 from odoo.tools import BinaryBytes
 
-from .common import hubz_client, is_configured
+from .common import error_text, hubz_client, is_configured
 from .hubz_client import HubzError, phone_digits
 from .hubz_utils import hubz_time, plain_name, pretty_phone, vn_sort_key
 
@@ -61,6 +62,9 @@ class HubzContact(models.Model):
     last_message_at = fields.Datetime("Last message", readonly=True)
     hubz_updated_at = fields.Datetime("Changed on Hubz", readonly=True)
     synced_at = fields.Datetime("Synced", readonly=True)
+    # Odoo 20: ir.access domains cannot read the user's fields; the rights per customer (customer pool on Hubz) go
+    # through this searchable field: the customers Hubz shows the person, or every customer of the numbers they may see.
+    hubz_visible = fields.Boolean("Visible to me on Hubz", compute="_compute_hubz_visible", search="_search_hubz_visible")
     image_128 = fields.Image("Zalo picture", max_width=128, max_height=128, readonly=True, attachment=True)
     avatar_key = fields.Char(readonly=True, copy=False)
 
@@ -76,6 +80,8 @@ class HubzContact(models.Model):
     duplicate_ids = fields.Many2many("hubz.contact", string="Possible duplicates", compute="_compute_duplicates")
     duplicate_count = fields.Integer("Number of possible duplicates", compute="_compute_duplicates")
     duplicate_reason = fields.Char("Why", compute="_compute_duplicate_reason")
+    duplicate_label = fields.Char("Check", compute="_compute_duplicates",
+                                  help="Possible duplicates to check (same Zalo account or same phone on another Odoo contact).")
     # Vietnamese alphabetical order (the database sorts by byte: "Đức" would come after "Zalo").
     sort_name = fields.Char("Sort key (name)", compute="_compute_sort_name", store=True, index=True)
     partner_sort = fields.Char("Sort key (Odoo contact)", compute="_compute_partner_sort", store=True, index=True)
@@ -83,8 +89,10 @@ class HubzContact(models.Model):
     search_text = fields.Char(compute="_compute_search_text", store=True, index="trigram")
     search_any = fields.Char("Name, phone or UID", compute="_compute_search_any", search="_search_any")
     history_ids = fields.One2many("hubz.contact.history", "hubz_contact_id", "Sync history")
-    main_state = fields.Selection([("yes", "Yes"), ("no", "No"), ("none", "Not linked")], "Main", compute="_compute_main_state",
-                                  help="Main Hubz Contact of its Odoo contact.")
+    main_state = fields.Selection([("yes", "Main"), ("no", "Secondary"), ("only", "Only one"), ("none", "Not linked")], "Link role",
+                                  compute="_compute_main_state",
+                                  help="Main: the main Hubz Contact of an Odoo contact linked to several. Secondary: another Hubz "
+                                       "Contact of that Odoo contact. Only one: the Odoo contact has just this Hubz Contact.")
     matching_partner_ids = fields.Many2many("res.partner", string="Odoo contacts with this phone",
                                             compute="_compute_matching_partner_ids")
 
@@ -94,6 +102,24 @@ class HubzContact(models.Model):
     def _compute_code(self):
         for rec in self:
             rec.code = "HZ-%05d" % rec.id if rec.id else _("New")
+
+    def _hubz_visible_domain(self):
+        user = self.env.user.sudo()
+        if user.hubz_contacts_limited:
+            return [("id", "in", user.hubz_visible_contact_ids.ids)]
+        return [("connection_id.hubz_id", "in", self.env["hubz.connection"]._hubz_my_account_ids())]
+
+    @api.depends_context("uid")
+    def _compute_hubz_visible(self):
+        visible = self.sudo().filtered_domain(self._hubz_visible_domain())
+        for rec in self:
+            rec.hubz_visible = rec in visible
+
+    def _search_hubz_visible(self, operator, value):
+        if operator not in ("=", "!=") or not isinstance(value, bool):
+            return NotImplemented
+        domain = Domain(self._hubz_visible_domain())
+        return domain if (operator == "=") == value else ~domain
 
     @api.depends("name", "connection_id.name", "phone")
     def _compute_display_name(self):
@@ -110,10 +136,12 @@ class HubzContact(models.Model):
         for rec in self:
             rec.is_main = bool(rec.partner_id) and rec.partner_id.main_hubz_contact_id == rec
 
-    @api.depends("partner_id.main_hubz_contact_id")
+    @api.depends("partner_id.main_hubz_contact_id", "partner_id.hubz_contact_ids")
     def _compute_main_state(self):
         for rec in self:
-            rec.main_state = "none" if not rec.partner_id else "yes" if rec.partner_id.main_hubz_contact_id == rec else "no"
+            partner = rec.partner_id.sudo()
+            rec.main_state = ("none" if not partner else "only" if len(partner.hubz_contact_ids) == 1
+                              else "yes" if partner.main_hubz_contact_id == rec else "no")
 
     @api.depends("partner_id")
     def _compute_link_state(self):
@@ -152,6 +180,7 @@ class HubzContact(models.Model):
             visible = self.with_context(active_test=False).search([("id", "in", [r.id for r in found])]) if found else self.browse()
             rec.duplicate_ids = visible
             rec.duplicate_count = len(visible)
+            rec.duplicate_label = _("Possible duplicate (%s)", len(visible)) if visible else False
 
     @api.depends_context("hubz_duplicate_of", "hubz_duplicate_partner")
     def _compute_duplicate_reason(self):
@@ -404,6 +433,15 @@ class HubzContact(models.Model):
         self._check_link_rights()
         partners = self.env["res.partner"]
         for rec in self.filtered(lambda r: not r.partner_id):
+            # Same Zalo account already linked through another company number: same person, no second Odoo contact.
+            twin = rec.zalo_global_id and self.sudo().search(
+                [("zalo_global_id", "=", rec.zalo_global_id), ("partner_id", "!=", False), ("id", "!=", rec.id)], limit=1)
+            if twin:
+                rec.partner_id = twin.partner_id
+                self.env["hubz.contact.history"]._log(rec, "link", _("Linked to %s: same Zalo account as %s",
+                                                                       twin.partner_id.display_name, twin.code))
+                partners |= twin.partner_id
+                continue
             partner = self.env["res.partner"].with_context(hubz_sync=True).create({
                 "name": rec.name or rec.zalo_name or _("Zalo customer"), "phone": rec.phone or False,
                 "email": rec.email or False, "image_1920": rec.image_128 or False,
@@ -509,21 +547,64 @@ class HubzContact(models.Model):
         try:
             convs = self._conversations(client, contacts, hidden)
         except HubzError as e:
-            return {"configured": True, "linked": True, "canUnlink": can_unlink, "error": str(e)}
-        if not convs and hidden:
+            return {"configured": True, "linked": True, "canUnlink": can_unlink, "error": error_text(e)}
+        if not convs and hidden and len(hidden) >= len(contacts):
             return {"configured": True, "linked": True, "canUnlink": can_unlink, "visible": False,
                     "error": _("You cannot see this customer on Hubz (no access to their Zalo number).")}
         current = next((c for c in convs if c["id"] == conversation_id), None)
-        if not current and len(convs) == 1:
+        # Channels with no conversation yet (the customer is known on another company number): "Start chatting" cards.
+        start = self._startable(client, contacts, convs, hidden)
+        if not current and len(convs) == 1 and not start:
             current = convs[0]
         embed = None
         if current:
             try:
                 embed = client.embed_token(current["id"])["url"]
             except HubzError as e:
-                return {"configured": True, "linked": True, "canUnlink": can_unlink, "error": str(e)}
+                return {"configured": True, "linked": True, "canUnlink": can_unlink, "error": error_text(e)}
         return {"configured": True, "linked": True, "canUnlink": can_unlink, "visible": True,
-                "conversations": convs, "conversationId": current and current["id"], "current": current, "embedUrl": embed}
+                "conversations": convs, "conversationId": current and current["id"], "current": current, "embedUrl": embed,
+                "startable": start}
+
+    @api.model
+    def _startable(self, client, contacts, convs, hidden):
+        """Zalo channels of these Hubz Contacts with no conversation yet that the user may see: the panel shows a
+        "Start chatting" button for each (Hubz opens the 1-1 chat and checks the user may reply from that number)."""
+        talking = {c["contactId"] for c in convs}
+        todo = [r for r in contacts.sudo() if r.hubz_id not in talking and r.hubz_id not in hidden and r.zalo_uid]
+        if not todo:
+            return []
+        try:
+            accounts = {a["id"]: a for a in client.accounts()}
+        except HubzError:
+            return []
+        out = []
+        for rec in todo:
+            acc = accounts.get(rec.connection_id.hubz_id)
+            if not acc:
+                continue  # the user has no access to this number
+            out.append({
+                "contactId": rec.hubz_id, "code": rec.code, "isMain": rec.is_main,
+                "customerName": rec.zalo_alias or rec.zalo_name or rec.name or "",
+                "accountName": acc.get("name") or rec.connection_id.name or _("Zalo"),
+                "accountPhone": pretty_phone(acc.get("phone") or rec.connection_id.phone or ""),
+                "departments": acc.get("departments") or [], "accountStatus": acc.get("status") or "connected",
+                "canReply": bool(acc.get("canReply")),
+            })
+        out.sort(key=lambda c: (c["canReply"] and c["accountStatus"] == "connected", c["isMain"]), reverse=True)
+        return out
+
+    @api.model
+    def _start_chat(self, client, contacts, hubz_id):
+        """Open (or create) the 1-1 chat with one of these Hubz Contacts. Only a Hubz Contact of the record is accepted;
+        Hubz checks the user may reply from its Zalo number."""
+        if not hubz_id or hubz_id not in contacts.sudo().mapped("hubz_id"):
+            raise UserError(_("This Zalo customer is not linked to this record."))
+        try:
+            res = client.direct(hubz_id)
+        except HubzError as e:
+            raise UserError(_("Hubz: %s", error_text(e))) from e
+        return {"conversationId": res["conversationId"], "created": bool(res.get("created"))}
 
     def hubz_panel(self, conversation_id=None):
         """Zalo panel in the chatter of a Hubz Contact (also when it is not linked to an Odoo contact)."""
@@ -532,6 +613,12 @@ class HubzContact(models.Model):
             return {"configured": False}
         client = hubz_client(self.env, as_user=self.env.user._hubz_email())
         return self._panel(client, self, conversation_id)
+
+    def hubz_start_chat(self, hubz_id):
+        """Zalo panel › "Start chatting" on a Hubz Contact with no conversation yet."""
+        self.ensure_one()
+        client = hubz_client(self.env, as_user=self.env.user._hubz_email())
+        return self._start_chat(client, self, hubz_id)
 
     def action_hubz_link(self):
         return True

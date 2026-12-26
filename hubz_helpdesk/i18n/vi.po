@@ -168,3 +168,8 @@ msgid ""
 "Zalo numbers whose messages open tickets in this team. Empty: every Zalo "
 "number not taken by another team."
 msgstr "Các số Zalo có tin nhắn mở phiếu trong đội này. Để trống: mọi số Zalo chưa thuộc đội khác."
+
+#. module: hubz_helpdesk
+#: model:ir.model.fields,field_description:hubz_helpdesk.field_hubz_zalo_account__active
+msgid "Active"
+msgstr "Đang dùng"

@@ -23,18 +23,50 @@
             <div t-elif="!this.state.data.configured" class="alert alert-info my-2">
                 Hubz is not connected yet. An administrator connects Odoo to Hubz in Settings › Hubz.
             </div>
-            <div t-elif="!this.state.data.linked" class="d-flex flex-wrap align-items-center gap-2 my-2">
-                <span>Not linked to a Zalo customer on Hubz.</span>
-                <button class="btn btn-primary btn-sm" t-on-click="() => this.call('action_hubz_link')" t-att-disabled="!this.state.data.hasPhone">Link by phone number</button>
-                <span t-if="!this.state.data.hasPhone" class="text-muted">Add a phone number first.</span>
-            </div>
+            <t t-elif="!this.state.data.linked">
+                <div class="d-flex flex-wrap align-items-center gap-2 my-2">
+                    <span>Not linked to a Zalo customer on Hubz.</span>
+                    <button class="btn btn-secondary btn-sm" t-on-click="() => this.call('action_hubz_link')" t-att-disabled="!this.state.data.hasPhone">Link by phone number</button>
+                    <span t-if="!this.state.data.hasPhone" class="text-muted">Add a phone number first.</span>
+                </div>
+                <!-- Message this phone number on Zalo even when the person never wrote to the company: Hubz finds the
+                     Zalo user by phone through the chosen company number and opens the chat here. -->
+                <div t-if="this.state.data.hasPhone and this.state.data.accounts and this.state.data.accounts.length" class="o_hubz_start card my-2">
+                    <div class="card-body p-2">
+                        <div class="fw-bold">Message on Zalo</div>
+                        <div class="small text-muted mb-2">Hubz finds this phone number on Zalo and opens a chat from the company number you choose.</div>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <label class="small text-muted mb-0">To</label>
+                            <select t-if="this.state.data.phones.length > 1" class="form-select form-select-sm w-auto" t-on-change="(ev) => this.state.phone = ev.target.value">
+                                <t t-foreach="this.state.data.phones" t-as="p" t-key="p"><option t-att-value="p" t-esc="p"/></t>
+                            </select>
+                            <strong t-else="" t-esc="this.state.data.phones[0]"/>
+                            <label class="small text-muted mb-0 ms-2">From number</label>
+                            <select t-if="this.state.data.accounts.length > 1" class="form-select form-select-sm w-auto" t-on-change="(ev) => this.state.account = ev.target.value">
+                                <t t-foreach="this.state.data.accounts" t-as="a" t-key="a.id">
+                                    <option t-att-value="a.id"><t t-esc="a.name"/><t t-if="a.departments.length"> (<t t-esc="a.departments.join(', ')"/>)</t></option>
+                                </t>
+                            </select>
+                            <strong t-else="" t-esc="this.state.data.accounts[0].name"/>
+                            <button class="btn btn-primary btn-sm ms-auto" t-on-click="() => this.startByPhone()" t-att-disabled="this.state.starting">
+                                <t t-if="this.state.starting === 'phone'">Opening…</t><t t-else="">Start chatting</t>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Why "Message on Zalo" is not offered: Hubz email not staff on Hubz, or no number this person may reply from. -->
+                <div t-if="this.state.data.hasPhone and this.state.data.accountsError" class="o_hubz_start_error alert alert-warning small my-2" role="alert">
+                    <div class="fw-bold">Message on Zalo</div>
+                    <t t-esc="this.state.data.accountsError"/>
+                </div>
+            </t>
             <div t-elif="this.state.data.error" class="alert alert-warning my-2" t-esc="this.state.data.error"/>
             <t t-else="">
                 <!-- The customer's Zalo channels the user may see (Hubz rights per number: each department its own
                      channel, managers all): one card each. A message goes out through the channel that is open. -->
                 <t t-if="this.state.data.current">
                     <div class="o_hubz_via d-flex flex-wrap align-items-center gap-2 my-2">
-                        <button t-if="this.state.data.conversations.length > 1" class="btn btn-link btn-sm p-0 me-1"
+                        <button t-if="this.state.data.conversations.length > 1 or (this.state.data.startable and this.state.data.startable.length)" class="btn btn-link btn-sm p-0 me-1"
                                 t-on-click="() => this.load(null)" title="All Zalo channels of this customer">
                             <i class="oi me-1" data-icon="arrow_back"/>Zalo channels
                         </button>
@@ -49,7 +81,7 @@
                     </div>
                     <iframe t-if="this.state.data.embedUrl" class="o_hubz_frame" t-att-src="this.state.data.embedUrl" title="Zalo"/>
                 </t>
-                <div t-elif="this.state.data.conversations.length" class="o_hubz_channels my-2">
+                <div t-elif="this.state.data.conversations.length or (this.state.data.startable and this.state.data.startable.length)" class="o_hubz_channels my-2">
                     <div class="fw-bold mb-2">Zalo channels of this customer</div>
                     <t t-foreach="this.state.data.conversations" t-as="c" t-key="c.id">
                         <div class="o_hubz_channel card mb-2">
@@ -72,6 +104,30 @@
                                 </div>
                                 <button class="btn btn-light btn-sm w-100 mt-2" t-on-click="() => this.load(c.id)">
                                     Open conversation <t t-esc="c.accountName"/>
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                    <!-- Zalo channels of the customer with no conversation yet: start one right here. -->
+                    <t t-foreach="this.state.data.startable or []" t-as="s" t-key="s.contactId">
+                        <div class="o_hubz_channel o_hubz_channel_new card mb-2">
+                            <div class="card-body p-2">
+                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <strong t-esc="s.accountName"/>
+                                    <span class="text-muted small" t-esc="s.code"/>
+                                    <span t-if="s.isMain" class="badge text-bg-success">Main</span>
+                                    <t t-foreach="s.departments" t-as="d" t-key="d">
+                                        <span class="badge rounded-pill text-bg-info" t-esc="d"/>
+                                    </t>
+                                    <span t-if="s.accountStatus !== 'connected'" class="badge text-bg-danger ms-auto">Disconnected</span>
+                                    <span t-elif="!s.canReply" class="badge text-bg-warning ms-auto">View only</span>
+                                    <span t-else="" class="badge text-bg-secondary ms-auto">No conversation yet</span>
+                                </div>
+                                <div t-if="s.accountPhone" class="small text-muted">Company number: <t t-esc="s.accountPhone"/></div>
+                                <button class="btn btn-primary btn-sm w-100 mt-2" t-on-click="() => this.startChat(s.contactId)"
+                                        t-att-disabled="this.state.starting or !s.canReply">
+                                    <t t-if="this.state.starting === s.contactId">Opening…</t>
+                                    <t t-else="">Start chatting <t t-esc="s.accountName"/></t>
                                 </button>
                             </div>
                         </div>

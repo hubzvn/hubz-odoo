@@ -78,7 +78,13 @@ class TestHubzHelpdesk(TransactionCase):
         self.assertFalse(ticket.partner_id)
         self.assertEqual(ticket.partner_name, "Thu Hà")
         self.assertEqual(ticket.partner_phone, "0987654321")
-        self.assertEqual(ticket.hubz_panel(), {"configured": True, "linked": False, "hasPhone": True})
+        # Not linked yet: link by phone, or message that phone on Zalo from a number the user may reply from.
+        with patch(CLIENT + ".accounts", return_value=[{"id": "a1", "name": "Zalo Kinh doanh", "phone": "0961111111", "departments": [], "status": "connected", "canReply": True},
+                                                       {"id": "a2", "name": "Zalo chỉ xem", "phone": "0972222222", "departments": [], "status": "connected", "canReply": False}]):
+            data = ticket.hubz_panel()
+        self.assertEqual({k: data[k] for k in ("configured", "linked", "hasPhone")}, {"configured": True, "linked": False, "hasPhone": True})
+        self.assertEqual(data["phones"], [ticket.partner_phone if "partner_phone" in ticket._fields else ticket.phone])
+        self.assertEqual([a["id"] for a in data["accounts"]], ["a1"], "view-only numbers cannot start a chat")
         with patch(CLIENT + ".find_contacts", return_value=[{"id": "c7", "name": "Thu Hà"}]), patch(CLIENT + ".link"):
             ticket.action_hubz_link()
         self.assertEqual(ticket.partner_id.hubz_contact_id, "c7", "customer created from the ticket and linked")

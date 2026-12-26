@@ -8,7 +8,7 @@ from markupsafe import Markup, escape
 from odoo import _, models
 from odoo.exceptions import UserError
 
-from .common import is_configured
+from .common import error_text, is_configured
 from .hubz_client import HubzError
 from .hubz_utils import hubz_time
 
@@ -41,8 +41,22 @@ class HubzMixin(models.AbstractModel):
             return {"configured": False}
         partner = self._hubz_partner()
         if not partner:
-            return {"configured": True, "linked": False, "hasPhone": bool(self._hubz_phones())}
+            return self.env["res.partner"]._hubz_unlinked_panel(self._hubz_phones())
         return partner.hubz_panel(conversation_id)
+
+    def hubz_start_chat(self, hubz_id):
+        self.ensure_one()
+        partner = self._hubz_partner()
+        if not partner:
+            raise UserError(_("Set a customer with a phone number first."))
+        return partner.hubz_start_chat(hubz_id)
+
+    def hubz_start_chat_phone(self, account_id, phone):
+        self.ensure_one()
+        partner = self._hubz_partner_to_link()
+        if not partner:
+            raise UserError(_("Set a customer with a phone number first."))
+        return partner.hubz_start_chat_phone(account_id, phone)
 
     def action_hubz_link(self):
         self.ensure_one()
@@ -68,7 +82,7 @@ class HubzMixin(models.AbstractModel):
         try:
             convs = partner._hubz_conversations(client)
         except HubzError as e:
-            raise UserError(_("Hubz: %s", e)) from e
+            raise UserError(_("Hubz: %s", error_text(e))) from e
         if not convs:
             raise UserError(_("No Zalo conversation with %s that you can see yet.", partner.display_name))
         usable = [c for c in convs if c["usable"]]
@@ -132,7 +146,7 @@ class HubzMixin(models.AbstractModel):
             client.send(conv["id"], text=text, file_name=name, file_mime="application/pdf",
                         file_base64=base64.b64encode(pdf).decode())
         except HubzError as e:
-            raise UserError(_("Hubz: %s", e)) from e
+            raise UserError(_("Hubz: %s", error_text(e))) from e
         if hasattr(self, "message_post"):
             attachment = self.env["ir.attachment"].create({
                 "name": name, "raw": pdf, "res_model": self._name, "res_id": self.id,

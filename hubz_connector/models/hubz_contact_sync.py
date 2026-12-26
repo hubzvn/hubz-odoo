@@ -20,7 +20,7 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import html2plaintext
 
-from .common import get_param, hubz_client, is_configured, set_param
+from .common import error_text, get_param, hubz_client, is_configured, set_param
 from .hubz_client import HubzError
 
 _logger = logging.getLogger(__name__)
@@ -241,7 +241,7 @@ class HubzContactSync(models.AbstractModel):
         try:
             self._run()
         except HubzError as e:
-            raise UserError(_("Hubz: %s", e)) from e
+            raise UserError(_("Hubz: %s", error_text(e))) from e
         return {
             "type": "ir.actions.client",
             "tag": "display_notification",

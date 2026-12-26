@@ -47,5 +47,8 @@ class HubzEvent(models.Model):
                 "hubz_conversation_id": conv["id"],
             })
         line = self.env["hubz.chat.log"]._line(contact, msg)
-        ticket.message_post(body=line, message_type="comment", subtype_xmlid="mail.mt_note")
+        note = ticket.message_post(body=line, message_type="comment", subtype_xmlid="mail.mt_note")
+        # Same rule as the contact's chatter: people who may not see this Zalo number on Hubz do not see the line.
+        if conv.get("accountId"):
+            note.sudo().hubz_account_id = conv["accountId"]
         return ticket

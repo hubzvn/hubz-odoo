@@ -17,7 +17,7 @@ export class HubzPanel extends Component {
     setup() {
         this.orm = useService("orm");
         this.notification = useService("notification");
-        this.state = proxy({ loading: true, data: null, error: null });
+        this.state = proxy({ loading: true, data: null, error: null, starting: null, account: null, phone: null });
         onWillStart(() => this.load());
         useOnChange(
             () => [this.props.resModel, this.props.resId],
@@ -55,6 +55,38 @@ export class HubzPanel extends Component {
         return d.toDateString() === new Date().toDateString()
             ? time
             : `${d.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" })} ${time}`;
+    }
+
+    /** "Start chatting" on a Zalo channel with no conversation yet: Hubz opens (or creates) the chat, then it opens here. */
+    async startChat(contactId) {
+        this.state.starting = contactId;
+        try {
+            const res = await this.orm.call(this.props.resModel, "hubz_start_chat", [[this.props.resId], contactId]);
+            await this.load(res.conversationId);
+        } catch (e) {
+            this.notification.add(e.data?.message || e.message, { type: "warning" });
+        } finally {
+            this.state.starting = null;
+        }
+    }
+
+    /** "Message on Zalo" for a record not on Hubz yet: find the phone number on Zalo from the chosen company number. */
+    async startByPhone() {
+        const data = this.state.data;
+        const accountId = this.state.account || data.accounts[0]?.id;
+        const phone = this.state.phone || data.phones[0];
+        if (!accountId || !phone) {
+            return;
+        }
+        this.state.starting = "phone";
+        try {
+            const res = await this.orm.call(this.props.resModel, "hubz_start_chat_phone", [[this.props.resId], accountId, phone]);
+            await this.load(res.conversationId);
+        } catch (e) {
+            this.notification.add(e.data?.message || e.message, { type: "warning" });
+        } finally {
+            this.state.starting = null;
+        }
     }
 
     async call(method) {
