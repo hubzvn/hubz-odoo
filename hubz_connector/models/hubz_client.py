@@ -21,9 +21,16 @@ TIMEOUT = 15
 class HubzError(Exception):
     """An API call failed. ``status`` is the HTTP status (0 = could not connect)."""
 
-    def __init__(self, message, status=0):
+    def __init__(self, message, status=0, as_user=None):
         super().__init__(message)
         self.status = status
+        # Staff email the call was made as (X-Hubz-User): a 403 then usually means that email is not staff on Hubz.
+        self.as_user = as_user
+
+    @property
+    def not_staff(self):
+        """Hubz refused the X-Hubz-User email: not an active staff member of the company."""
+        return self.status == 403 and bool(self.as_user) and "X-Hubz-User" in str(self)
 
 
 class HubzClient:
@@ -52,7 +59,7 @@ class HubzClient:
                 msg = res.json().get("error") or res.text
             except ValueError:
                 msg = res.text
-            raise HubzError(msg or ("HTTP %s" % res.status_code), res.status_code)
+            raise HubzError(msg or ("HTTP %s" % res.status_code), res.status_code, as_user=self.as_user)
         if res.status_code == 302:
             return {"location": res.headers.get("Location")}
         return res.json() if res.content else None
@@ -144,6 +151,14 @@ class HubzClient:
 
     def test_webhook(self):
         return self._request("POST", "/v1/webhook/test")
+
+    def direct(self, contact_id):
+        """Open the 1-1 conversation with a Hubz customer, creating it when there is none yet (needs the "send" scope)."""
+        return self._request("POST", "/v1/contacts/%s/direct" % contact_id)
+
+    def direct_by_phone(self, account_id, phone):
+        """Find a Zalo user by phone number through a company Zalo number, save them on Hubz and open the 1-1 chat."""
+        return self._request("POST", "/v1/accounts/%s/direct" % account_id, body={"phone": phone})
 
     def embed_token(self, conversation_id=None, app=False):
         """Embed address for one conversation, or (app=True) for the whole Hubz app of the acting staff member."""

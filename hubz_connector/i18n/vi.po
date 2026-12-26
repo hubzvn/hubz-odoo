@@ -1257,9 +1257,9 @@ msgstr "Tin nhắn"
 
 #. module: hubz_connector
 #. odoo-javascript
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__main_state__yes
 #: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
 #: code:addons/hubz_connector/static/src/hubz_links/hubz_links_field.xml:0
-#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__main_state
 #, python-format
 msgid "Main"
 msgstr "Chính"
@@ -1453,11 +1453,6 @@ msgstr "Mới"
 #: model:ir.model.fields,field_description:hubz_connector.field_hubz_unlink_wizard__new_main_id
 msgid "New main Hubz Contact"
 msgstr "Main Hubz Contact mới"
-
-#. module: hubz_connector
-#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__main_state__no
-msgid "No"
-msgstr "Không"
 
 #. module: hubz_connector
 #. odoo-javascript
@@ -2505,11 +2500,6 @@ msgid "Wizard"
 msgstr "Cửa sổ"
 
 #. module: hubz_connector
-#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__main_state__yes
-msgid "Yes"
-msgstr "Có"
-
-#. module: hubz_connector
 #. odoo-javascript
 #: code:addons/hubz_connector/static/src/hubz_links/hubz_link_dialogs.xml:0
 #: model_terms:ir.ui.view,arch_db:hubz_connector.hubz_unlink_wizard_view_form
@@ -2840,3 +2830,167 @@ msgstr "Điện thoại (Zalo)"
 #: model_terms:ir.ui.view,arch_db:hubz_connector.view_partner_form_hubz
 msgid "Zalo profile"
 msgstr "Hồ sơ Zalo"
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Message on Zalo"
+msgstr "Nhắn tin Zalo"
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Hubz finds this phone number on Zalo and opens a chat from the company number you choose."
+msgstr "Hubz tìm số điện thoại này trên Zalo và mở khung chat bằng số Zalo công ty bạn chọn."
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "To"
+msgstr "Tới"
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "From number"
+msgstr "Từ số"
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Opening…"
+msgstr "Đang mở…"
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "Start chatting"
+msgstr "Nhắn tin"
+
+#. module: hubz_connector
+#. odoo-javascript
+#: code:addons/hubz_connector/static/src/hubz_chat/hubz_chat.xml:0
+#, python-format
+msgid "No conversation yet"
+msgstr "Chưa có hội thoại"
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "This Zalo customer is not linked to this record."
+msgstr "Khách Zalo này không liên kết với bản ghi này."
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "Use a phone number of this contact."
+msgstr "Hãy dùng số điện thoại của liên hệ này."
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "This Zalo account is already linked to %s. Open that contact to chat."
+msgstr "Tài khoản Zalo này đã liên kết với %s. Mở liên hệ đó để nhắn tin."
+
+#. module: hubz_connector
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__main_state__no
+msgid "Secondary"
+msgstr "Phụ"
+
+#. module: hubz_connector
+#: model:ir.model.fields.selection,name:hubz_connector.selection__hubz_contact__main_state__only
+msgid "Only one"
+msgstr "Duy nhất"
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__duplicate_label
+msgid "Check"
+msgstr "Kiểm tra"
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__duplicate_label
+msgid "Possible duplicates to check (same Zalo account or same phone on another Odoo contact)."
+msgstr "Có thể trùng, cần kiểm tra (cùng tài khoản Zalo hoặc cùng số điện thoại ở một Contact Odoo khác)."
+
+#. module: hubz_connector
+#: model:ir.model.fields,help:hubz_connector.field_hubz_contact__main_state
+msgid "Main: the main Hubz Contact of an Odoo contact linked to several. Secondary: another Hubz Contact of that Odoo contact. Only one: the Odoo contact has just this Hubz Contact."
+msgstr "Chính: Hubz Contact chính của một Contact Odoo có nhiều liên kết. Phụ: Hubz Contact khác của Contact Odoo đó. Duy nhất: Contact Odoo chỉ có Hubz Contact này."
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Possible duplicate (%s)"
+msgstr "Có thể trùng (%s)"
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_contact.py:0
+#, python-format
+msgid "Linked to %s: same Zalo account as %s"
+msgstr "Đã liên kết với %s: cùng tài khoản Zalo với %s"
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_hubz_contact__main_state
+msgid "Link role"
+msgstr "Vai trò liên kết"
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/common.py:0
+#, python-format
+msgid "Your Hubz email (%s) is not an active staff member of the company on Hubz. Ask the business owner to add it in Hubz › Staff, or change the Hubz email of your user in Odoo (Settings › Users › Hubz tab)."
+msgstr "Email Hubz của bạn (%s) chưa là nhân viên đang làm việc của công ty trên Hubz. Nhờ Chủ doanh nghiệp thêm email này ở Hubz › Nhân viên, hoặc sửa email Hubz của bạn trong Odoo (Thiết lập › Người dùng › tab Hubz)."
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_connection.py:0
+#, python-format
+msgid "%s (deleted)"
+msgstr "%s (đã xóa)"
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_mail_message__hubz_account_id
+msgid "Zalo number on Hubz"
+msgstr "Số Zalo trên Hubz"
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_contacts_limited
+msgid "Hubz Contacts limited to their customers"
+msgstr "Chỉ thấy Hubz Contact của khách mình được xem"
+
+#. module: hubz_connector
+#: model:ir.model.fields,field_description:hubz_connector.field_res_users__hubz_visible_contact_ids
+msgid "Hubz Contacts they may see"
+msgstr "Hubz Contact được xem"
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_event.py:0
+#, python-format
+msgid "replied, not delivered"
+msgstr "trả lời, gửi lỗi (khách chưa nhận)"
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/hubz_event.py:0
+#, python-format
+msgid "not delivered"
+msgstr "gửi lỗi, khách chưa nhận"
+
+#. module: hubz_connector
+#. odoo-python
+#: code:addons/hubz_connector/models/res_partner.py:0
+#, python-format
+msgid "You cannot message from any connected company Zalo number on Hubz. Ask the business owner to give your department or team a number with the Reply right (Hubz › Permissions), or to reconnect the number."
+msgstr "Bạn chưa nhắn được bằng số Zalo công ty nào đang kết nối trên Hubz. Nhờ Chủ doanh nghiệp cấp cho phòng ban hoặc nhóm của bạn một số có quyền Trả lời (Hubz › Phân quyền), hoặc kết nối lại số."

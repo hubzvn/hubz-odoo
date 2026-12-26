@@ -5,7 +5,7 @@
     "name": "Hubz – Zalo for Odoo",
     "summary": "Your team's personal Zalo accounts in one shared inbox, inside Odoo: Zalo chat in the contact chatter, messages logged automatically.",
     "description": "Connects Odoo to Hubz, the shared Zalo inbox for companies. Free; needs a Hubz account.",
-    "version": "17.0.1.2.0",
+    "version": "17.0.1.3.0",
     "category": "Productivity/Discuss",
     "author": "Hubz",
     "website": "https://hubz.vn",

@@ -7,7 +7,7 @@ from datetime import datetime
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
-from .common import base_url, hubz_client, is_configured
+from .common import base_url, error_text, hubz_client, is_configured
 from .hubz_client import HubzError, phone_digits
 from .hubz_utils import vn_sort_key
 
@@ -129,9 +129,14 @@ class ResPartner(models.Model):
 
     @api.depends("main_hubz_contact_id.zalo_alias", "main_hubz_contact_id.zalo_name")
     def _compute_hubz_zalo_name(self):
+        # The main Hubz Contact may be a channel this user does not see on Hubz (customer pool, rights per number):
+        # reading it would raise an access error on the whole Contacts list. Show the main one when visible, else the
+        # first channel the user may see (hubz_contact_ids follows the record rule).
         for partner in self:
-            main = partner.main_hubz_contact_id
-            partner.hubz_zalo_name = main.zalo_alias or main.zalo_name or False
+            visible = partner.hubz_contact_ids
+            main = partner.sudo().main_hubz_contact_id
+            pick = (main if main.id in visible.ids else visible[:1]).sudo()
+            partner.hubz_zalo_name = pick.zalo_alias or pick.zalo_name or False
 
     @api.depends("hubz_birthday")
     def _compute_hubz_birthday_month(self):
@@ -246,7 +251,7 @@ class ResPartner(models.Model):
                 if found:
                     break
         except HubzError as e:
-            raise UserError(_("Hubz: %s", e)) from e
+            raise UserError(_("Hubz: %s", error_text(e))) from e
         if not found:
             raise UserError(_("No Zalo customer with %s on Hubz yet. They appear after messaging one of your Zalo numbers.",
                               ", ".join(phones)))
@@ -273,10 +278,62 @@ class ResPartner(models.Model):
         if not is_configured(self.env):
             return {"configured": False}
         if not self.sudo().hubz_contact_ids:
-            return {"configured": True, "linked": False, "hasPhone": bool(self._hubz_phones())}
+            return self._hubz_unlinked_panel(self._hubz_phones())
         data = self.env["hubz.contact"]._panel(self._hubz_client(), self._hubz_contacts_ordered(), conversation_id, can_unlink=True)
         data["contact"] = {"name": self.name, "phone": self.phone}
         return data
+
+    @api.model
+    def _hubz_unlinked_panel(self, phones):
+        """Zalo panel of a record not linked to a Zalo customer yet: link by phone number, or message that phone number
+        on Zalo from a company number the user may reply from (Hubz finds the Zalo user by phone)."""
+        data = {"configured": True, "linked": False, "hasPhone": bool(phones), "phones": phones, "accounts": []}
+        if phones:
+            # Say why "Message on Zalo" is missing instead of hiding it (UAT 25/11/2026: an Odoo user whose Hubz email is
+            # not staff on that Hubz company saw nothing at all).
+            try:
+                accounts = hubz_client(self.env, as_user=self.env.user._hubz_email()).accounts()
+            except HubzError as e:
+                data["accountsError"] = error_text(e)
+                return data
+            data["accounts"] = [
+                {"id": a["id"], "name": a.get("name") or "", "phone": a.get("phone") or "", "departments": a.get("departments") or []}
+                for a in accounts if a.get("canReply") and a.get("status") == "connected"]
+            if not data["accounts"]:
+                data["accountsError"] = _("You cannot message from any connected company Zalo number on Hubz. Ask the business "
+                                          "owner to give your department or team a number with the Reply right (Hubz › "
+                                          "Permissions), or to reconnect the number.")
+        return data
+
+    def hubz_start_chat(self, hubz_id):
+        """Zalo panel › "Start chatting" with a linked Hubz Contact that has no conversation yet."""
+        self.ensure_one()
+        return self.env["hubz.contact"]._start_chat(self._hubz_client(), self._hubz_contacts_ordered(), hubz_id)
+
+    def hubz_start_chat_phone(self, account_id, phone):
+        """Zalo panel › "Message on Zalo" for a contact not on Hubz yet: Hubz finds the Zalo user with this contact's
+        phone through the chosen company number, saves them and opens the chat; the new Hubz Contact is linked here."""
+        self.ensure_one()
+        if not is_configured(self.env):
+            raise UserError(_("Hubz is not connected. An administrator connects Odoo to Hubz in Settings › Hubz."))
+        if phone not in self._hubz_phones():
+            raise UserError(_("Use a phone number of this contact."))
+        client = self._hubz_client()
+        try:
+            res = client.direct_by_phone(account_id, phone)
+            contact = client.contact(res["contactId"])
+        except HubzError as e:
+            raise UserError(_("Hubz: %s", error_text(e))) from e
+        rec = self.env["hubz.contact"]._upsert(contact, client=client)
+        if rec.partner_id and rec.partner_id != self:
+            raise UserError(_("This Zalo account is already linked to %s. Open that contact to chat.", rec.partner_id.display_name))
+        rec.partner_id = self
+        # The person now talks to this customer, so Hubz lets them see it (customer pool): do not wait for the next sync.
+        user = self.env.user
+        if user.hubz_contacts_limited and rec not in user.sudo().hubz_visible_contact_ids:
+            user.sudo().hubz_visible_contact_ids = [(4, rec.id)]
+            self.env.registry.clear_cache()
+        return {"conversationId": res["conversationId"], "created": bool(res.get("created"))}
 
     # ------------------------------------------------------------------------------------------ "Hubz links" tab
     def hubz_links_data(self):
@@ -344,7 +401,7 @@ class ResPartner(models.Model):
         try:
             convs = self._hubz_conversations(client, hidden)
         except HubzError as e:
-            raise UserError(_("Hubz: %s", e)) from e
+            raise UserError(_("Hubz: %s", error_text(e))) from e
         usable = [c for c in convs if c["usable"]]
         current = next((c for c in convs if c["id"] == conversation_id), None)
         if not current and len(usable) == 1:
@@ -354,7 +411,7 @@ class ResPartner(models.Model):
             try:
                 rows = client.messages(current["id"]) or []
             except HubzError as e:
-                raise UserError(_("Hubz: %s", e)) from e
+                raise UserError(_("Hubz: %s", error_text(e))) from e
             rows = sorted(rows, key=lambda m: m.get("createdAt") or "")[-limit:]
             messages = [self._hubz_message_line(m) for m in rows]
         cards = {c.hubz_id: c for c in self.sudo().hubz_contact_ids}
@@ -375,7 +432,7 @@ class ResPartner(models.Model):
         try:
             conv = next((c for c in self._hubz_conversations(client) if c["id"] == conversation_id), None)
         except HubzError as e:
-            raise UserError(_("Hubz: %s", e)) from e
+            raise UserError(_("Hubz: %s", error_text(e))) from e
         if not conv:
             raise UserError(_("This Zalo channel is not one of this customer's, or you cannot see it on Hubz."))
         if not conv["usable"]:
@@ -383,5 +440,5 @@ class ResPartner(models.Model):
         try:
             client.send(conversation_id, text=text)
         except HubzError as e:
-            raise UserError(_("Hubz: %s", e)) from e
+            raise UserError(_("Hubz: %s", error_text(e))) from e
         return self.hubz_quick_data(conversation_id)

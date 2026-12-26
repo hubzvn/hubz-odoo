@@ -469,3 +469,103 @@ class TestHubzSort(HubzCase):
         self.assertEqual(self.Partner.search([("id", "in", partners.ids)]).mapped("name"),
                          ["Sort Ánh", "Sort Ân", "Sort Bảo An", "Sort Bùi Hiền", "Sort Đức", "Sort Zalo"])
         self.assertEqual(self.Partner.search([("id", "in", partners.ids)], order="name desc")[0].name, "Sort Zalo")
+
+
+@tagged("post_install", "-at_install")
+class TestHubzStartChat(HubzCase):
+    """Zalo panel: message a customer with no conversation yet ("Start chatting"), or a phone number not on Hubz yet."""
+
+    def setUp(self):
+        super().setUp()
+        self.sync(HANG_ACC, HANG_SALES)
+        self.hang = self.Partner.create({"name": "Hằng", "phone": "0900 000 123"})
+        self.link(self.hc("h-acc"), self.hang)
+        self.link(self.hc("h-sales"), self.hang)
+
+    def panel(self, convs_by_contact, conversation_id=None):
+        detail = lambda cid: dict(hubz(cid, "x", ACCOUNTING, "u"), conversations=convs_by_contact.get(cid, []))
+        with patch(CLIENT + ".contact", side_effect=detail), patch(CLIENT + ".embed_token", return_value={"url": "https://hubz/embed"}):
+            return self.hang.hubz_panel(conversation_id)
+
+    def test_no_conversation_offers_each_channel(self):
+        data = self.panel({})
+        self.assertEqual(data["conversations"], [])
+        self.assertFalse(data["current"])
+        self.assertEqual(sorted(s["contactId"] for s in data["startable"]), ["h-acc", "h-sales"])
+        self.assertTrue(all(s["canReply"] and s["accountStatus"] == "connected" for s in data["startable"]))
+
+    def test_start_chat_opens_the_new_conversation(self):
+        with patch(CLIENT + ".direct", return_value={"conversationId": "v-new", "created": True}) as direct:
+            res = self.hang.hubz_start_chat("h-sales")
+        direct.assert_called_once_with("h-sales")
+        self.assertEqual(res, {"conversationId": "v-new", "created": True})
+        conv = {"id": "v-new", "accountId": "a2", "status": "open", "canReply": True, "lastMessageAt": None}
+        data = self.panel({"h-sales": [conv]}, "v-new")
+        self.assertEqual(data["current"]["id"], "v-new", "the chat opens right away")
+        self.assertEqual(data["embedUrl"], "https://hubz/embed")
+        self.assertEqual([s["contactId"] for s in data["startable"]], ["h-acc"], "the other channel can still be started")
+
+    def test_single_conversation_opens_only_when_nothing_else_to_start(self):
+        conv = {"id": "v1", "accountId": "a1", "status": "open", "canReply": True, "lastMessageAt": None}
+        self.assertFalse(self.panel({"h-acc": [conv]})["current"], "a second channel to start: show the cards")
+        self.hc("h-sales").partner_id = False
+        self.assertEqual(self.panel({"h-acc": [conv]})["current"]["id"], "v1")
+
+    def test_start_chat_only_for_hubz_contacts_of_the_record(self):
+        with patch(CLIENT + ".direct") as direct, self.assertRaises(UserError):
+            self.hang.hubz_start_chat("h-of-someone-else")
+        direct.assert_not_called()
+
+    def test_hubz_refusal_is_shown(self):
+        with patch(CLIENT + ".direct", side_effect=HubzError("Bạn chưa có quyền trả lời với số Zalo này", 403)),                 self.assertRaisesRegex(UserError, "quyền trả lời"):
+            self.hang.hubz_start_chat("h-acc")
+
+    def test_message_a_phone_number_not_on_hubz_yet(self):
+        ha = self.Partner.create({"name": "Thu Hà", "phone": "0900 000 456"})
+        data = ha.hubz_panel()
+        self.assertEqual((data["linked"], data["phones"]), (False, ["0900 000 456"]))
+        self.assertEqual([a["id"] for a in data["accounts"]], ["a1", "a2"])
+        found = hubz("h-new", "Thu Hà Zalo", SALES, "uid-9", phone=None, zaloPhone="0900000456")
+        with patch(CLIENT + ".direct_by_phone", return_value={"contactId": "h-new", "conversationId": "v9", "created": True}) as by_phone,                 patch(CLIENT + ".contact", return_value=found):
+            res = ha.hubz_start_chat_phone("a2", "0900 000 456")
+        by_phone.assert_called_once_with("a2", "0900 000 456")
+        self.assertEqual(res["conversationId"], "v9")
+        self.assertEqual(self.hc("h-new").partner_id, ha, "the new Zalo customer is linked to this contact")
+
+    def test_message_by_phone_only_with_the_contact_phone(self):
+        ha = self.Partner.create({"name": "Thu Hà", "phone": "0900 000 456"})
+        with patch(CLIENT + ".direct_by_phone") as by_phone, self.assertRaises(UserError):
+            ha.hubz_start_chat_phone("a2", "0999 999 999")
+        by_phone.assert_not_called()
+
+
+@tagged("post_install", "-at_install")
+class TestHubzSamePerson(HubzCase):
+    """One Zalo account seen through two company numbers is one person: one Odoo contact, one main Hubz Contact."""
+
+    def test_create_odoo_contact_reuses_the_same_zalo_account(self):
+        self.sync(HANG_ACC, HANG_SALES)
+        acc, sales = self.hc("h-acc"), self.hc("h-sales")
+        acc.action_create_partner()
+        partners = self.Partner.search_count([])
+        sales.action_create_partner()
+        self.assertEqual(self.Partner.search_count([]), partners, "no second Odoo contact for the same Zalo account")
+        self.assertEqual(sales.partner_id, acc.partner_id)
+        self.assertEqual((acc.main_state, sales.main_state), ("yes", "no"), "one main Hubz Contact")
+
+    def test_main_state_says_only_one_when_alone(self):
+        self.sync(HANG_ACC, HANG_SALES)
+        acc = self.hc("h-acc")
+        self.assertEqual(acc.main_state, "none")
+        hang = self.Partner.create({"name": "Hằng"})
+        self.link(acc, hang)
+        self.assertEqual(acc.main_state, "only", "a single Hubz Contact is not shown as 'main' among others")
+
+    def test_split_person_is_flagged_in_the_list(self):
+        self.sync(HANG_ACC, HANG_SALES)
+        self.link(self.hc("h-acc"), self.Partner.create({"name": "Tran Thi Hang"}))
+        self.link(self.hc("h-sales"), self.Partner.create({"name": "Trần Thị Hằng"}))
+        self.assertTrue(self.hc("h-acc").duplicate_label, "same Zalo account on two Odoo contacts: to check")
+        self.hc("h-sales").partner_id = self.hc("h-acc").partner_id
+        self.env.invalidate_all()  # computed on the fly: a new page load recomputes it
+        self.assertFalse(self.hc("h-acc").duplicate_label, "linked to the same Odoo contact: nothing to check")

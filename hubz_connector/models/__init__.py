@@ -7,6 +7,7 @@ from . import common
 from . import res_config_settings
 from . import res_users
 from . import hubz_connection
+from . import mail_message
 from . import hubz_contact
 from . import hubz_contact_history
 from . import res_partner

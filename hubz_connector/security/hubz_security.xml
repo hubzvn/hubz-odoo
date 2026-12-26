@@ -20,10 +20,10 @@
     <!-- Hubz Contacts and company Zalo numbers follow Hubz's rights per number: each person sees the ones of the numbers
          they may see on Hubz (their department's channel), managers on Hubz see all. Odoo administrators see everything. -->
     <record id="rule_hubz_contact_hubz_rights" model="ir.rule">
-        <field name="name">Hubz Contacts: numbers the user may see on Hubz</field>
+        <field name="name">Hubz Contacts: customers the user may see on Hubz</field>
         <field name="model_id" ref="model_hubz_contact"/>
         <field name="groups" eval="[(4, ref('base.group_user'))]"/>
-        <field name="domain_force">['|', ('connection_id', '=', False), ('connection_id.hubz_id', 'in', (user.hubz_account_ids or '').split(','))]</field>
+        <field name="domain_force">(['|', ('connection_id', '=', False), ('id', 'in', user.hubz_visible_contact_ids.ids)] if user.hubz_contacts_limited else ['|', ('connection_id', '=', False), ('connection_id.hubz_id', 'in', (user.hubz_account_ids or '').split(','))])</field>
     </record>
     <record id="rule_hubz_contact_admin" model="ir.rule">
         <field name="name">Hubz Contacts: administrators see all</field>
@@ -40,6 +40,21 @@
     <record id="rule_hubz_connection_admin" model="ir.rule">
         <field name="name">Zalo channels: administrators see all</field>
         <field name="model_id" ref="model_hubz_connection"/>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- Zalo notes in the chatter (who wrote when, through which company number) follow the same rights per number as
+         the Hubz panel: someone who may not see that number on Hubz does not see the note. Other messages are untouched. -->
+    <record id="rule_mail_message_hubz_rights" model="ir.rule">
+        <field name="name">Messages: Zalo notes of numbers the user may see on Hubz</field>
+        <field name="model_id" ref="mail.model_mail_message"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">['|', ('hubz_account_id', '=', False), ('hubz_account_id', 'in', (user.hubz_account_ids or '').split(','))]</field>
+    </record>
+    <record id="rule_mail_message_hubz_admin" model="ir.rule">
+        <field name="name">Messages: administrators see every Zalo note</field>
+        <field name="model_id" ref="mail.model_mail_message"/>
         <field name="groups" eval="[(4, ref('base.group_system'))]"/>
         <field name="domain_force">[(1, '=', 1)]</field>
     </record>

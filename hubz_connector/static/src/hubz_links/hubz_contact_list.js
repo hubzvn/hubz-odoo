@@ -6,23 +6,10 @@ import { ListController } from "@web/views/list/list_controller";
 import { listView } from "@web/views/list/list_view";
 
 /**
- * Hubz Contacts list: a click anywhere on a linked row opens the customer's Odoo contact (personal details, sales,
- * invoices, "Hubz links" tab). A row not linked yet opens its Hubz Contact; the Zalo details and conversation of a
- * number stay one click away in the row's ⋮ menu (Messages and details).
+ * Hubz Contacts list: a click on a row opens the Hubz Contact itself (Zalo identity per company number: UID, global id,
+ * channel, conversation, sync history, possible duplicates). The customer's Odoo contact opens from the name in the
+ * "Odoo contact" column, so the two menus (Contacts / Hubz Contacts) no longer lead to the same form.
  */
-export class HubzContactListController extends ListController {
-    async openRecord(record, ...args) {
-        const partner = record.data.partner_id; // Odoo 17: [id, name]
-        if (partner) {
-            return this.env.services.action.doAction({
-                type: "ir.actions.act_window",
-                res_model: "res.partner",
-                res_id: partner[0],
-                views: [[false, "form"]],
-            });
-        }
-        return super.openRecord(record, ...args);
-    }
-}
+export class HubzContactListController extends ListController {}
 
 registry.category("views").add("hubz_contact_list", { ...listView, Controller: HubzContactListController });

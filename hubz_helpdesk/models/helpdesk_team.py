@@ -4,7 +4,7 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
-from odoo.addons.hubz_connector.models.common import hubz_client, is_configured
+from odoo.addons.hubz_connector.models.common import error_text, hubz_client, is_configured
 from odoo.addons.hubz_connector.models.hubz_client import HubzError
 
 
@@ -28,7 +28,7 @@ class HelpdeskTeam(models.Model):
         try:
             accounts = hubz_client(self.env).accounts()
         except HubzError as e:
-            raise UserError(_("Hubz: %s", e)) from e
+            raise UserError(_("Hubz: %s", error_text(e))) from e
         self.env["hubz.zalo.account"].sudo()._hubz_sync(accounts or [])
         return True
 
